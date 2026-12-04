@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="Tmp\binlogmysqlextra\CatalogImportPreviewQueueMySqlTest" file="/tmp/binlog-mysql-extra/CatalogImportPreviewQueueMySqlTest.php" tests="1" assertions="40" errors="0" failures="0" skipped="0" time="145.174029">
+    <testcase name="a real MySQL queue completes the persisted preview after the upload request has ended and duplicate deliveries are harmless" file="/tmp/binlog-mysql-extra/CatalogImportPreviewQueueMySqlTest.php::a real MySQL queue completes the persisted preview after the upload request has ended and duplicate deliveries are harmless" class="Tmp\binlogmysqlextra\CatalogImportPreviewQueueMySqlTest" classname="Tmp.binlogmysqlextra.CatalogImportPreviewQueueMySqlTest" assertions="40" time="145.174029"/>
+  </testsuite>
+</testsuites>

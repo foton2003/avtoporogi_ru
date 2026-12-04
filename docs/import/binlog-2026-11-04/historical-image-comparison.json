@@ -1,0 +1,15 @@
+{
+  "old_excel_sha256": "454880aa496b4289318e43d386ff9d5792775784ccf80e334c11bdb015b228df",
+  "new_excel_sha256": "42d5748dad528c4632ebbbc81befeeeb3cc3aa8ee053b8953a76b8742190e4fb",
+  "deleted_columns": "I:K",
+  "nonempty_deleted_cells": [],
+  "value_differences_after_shift": [],
+  "old_nonempty_cells": 37215,
+  "new_nonempty_cells": 37215,
+  "old_reference_column": "AA",
+  "new_reference_column": "X",
+  "csv_old_sha256": "055ae09e960c10220afe20aee70280ae53d6cb13cbdcea75acbec82de84a84d4",
+  "csv_new_sha256": "055ae09e960c10220afe20aee70280ae53d6cb13cbdcea75acbec82de84a84d4",
+  "csv_bytes_equal": true,
+  "sources_modified": false
+}

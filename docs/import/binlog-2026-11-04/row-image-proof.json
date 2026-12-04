@@ -1,0 +1,62 @@
+{
+  "method": "SHOW BINLOG EVENTS, exact End_log_pos minus Pos; no payload contents exported",
+  "baseline": [
+    {
+      "event": "Table_map",
+      "bytes": 99,
+      "info": "table_id: 702 (dvashop_binlog_bench_af921dba42.import_logs)"
+    },
+    {
+      "event": "Write_rows",
+      "bytes": 139,
+      "info": "table_id: 702 flags: STMT_END_F"
+    },
+    {
+      "event": "Table_map",
+      "bytes": 174,
+      "info": "table_id: 701 (dvashop_binlog_bench_af921dba42.import_runs)"
+    },
+    {
+      "event": "Update_rows",
+      "bytes": 14400692,
+      "info": "table_id: 701 flags: STMT_END_F"
+    }
+  ],
+  "after_final": [
+    {
+      "event": "Table_map",
+      "bytes": 99,
+      "info": "table_id: 3867 (dvashop_binlog_bench_7841804b61.import_logs)"
+    },
+    {
+      "event": "Write_rows",
+      "bytes": 2125,
+      "info": "table_id: 3867 flags: STMT_END_F"
+    },
+    {
+      "event": "Table_map",
+      "bytes": 174,
+      "info": "table_id: 3865 (dvashop_binlog_bench_7841804b61.import_runs)"
+    },
+    {
+      "event": "Update_rows",
+      "bytes": 550,
+      "info": "table_id: 3865 flags: STMT_END_F"
+    },
+    {
+      "event": "Table_map",
+      "bytes": 99,
+      "info": "table_id: 3867 (dvashop_binlog_bench_7841804b61.import_logs)"
+    },
+    {
+      "event": "Write_rows",
+      "bytes": 2135,
+      "info": "table_id: 3867 flags: STMT_END_F"
+    },
+    {
+      "event": "Table_map",
+      "bytes": 174,
+      "info": "table_id: 3865 (dvashop_binlog_bench_7841804b61.import_runs)"
+    }
+  ]
+}

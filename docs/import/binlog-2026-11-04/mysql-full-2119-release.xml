@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="Tests\Feature\Import\ImportRunWriteAmplificationTest" file="tests/Feature/Import/ImportRunWriteAmplificationTest.php" tests="1" assertions="20" errors="0" failures="0" skipped="0" time="228.926212">
+    <testcase name="FULL with 2119 rows retains 839 detailed errors and 1688 warnings and never archives" file="tests/Feature/Import/ImportRunWriteAmplificationTest.php::FULL with 2119 rows retains 839 detailed errors and 1688 warnings and never archives" class="Tests\Feature\Import\ImportRunWriteAmplificationTest" classname="Tests.Feature.Import.ImportRunWriteAmplificationTest" assertions="20" time="228.926212"/>
+  </testsuite>
+</testsuites>

@@ -1,0 +1,123 @@
+{
+  "mode": "real_http_ipv6_first",
+  "catalog_written": false,
+  "targets": {
+    "volvo": {
+      "source": "https://disk.yandex.ru/i/EGqUgtuT8xJRWA",
+      "warnings": [],
+      "images": [
+        {
+          "source": "https://disk.yandex.ru/i/EGqUgtuT8xJRWA",
+          "error": "HTTP request returned status code 500:\nfile IO failure: LRC groups are unavailable in the local route table\n"
+        }
+      ]
+    },
+    "acura": {
+      "source": "https://disk.yandex.ru/d/gdGOVCeiaqth1w/%D0%91%D0%B5%D0%BB%D1%8B%D0%B9%20%D1%84%D0%BE%D0%BD/%20%D0%A3%D0%B2%D0%B5%D0%BB%D0%B8%D1%87%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9%20%D0%BF%D0%BE%D1%80%D0%BE%D0%B3.jpg",
+      "warnings": [],
+      "images": [
+        {
+          "source": "https://disk.yandex.ru/d/gdGOVCeiaqth1w/%D0%91%D0%B5%D0%BB%D1%8B%D0%B9%20%D1%84%D0%BE%D0%BD/%20%D0%A3%D0%B2%D0%B5%D0%BB%D0%B8%D1%87%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9%20%D0%BF%D0%BE%D1%80%D0%BE%D0%B3.jpg",
+          "status": 200,
+          "bytes": 955605,
+          "sha256": "677f2099808210a1a4585436beb3448731e1aa75ea33de6472a721680e332590",
+          "mime": "image/jpeg",
+          "width": 3840,
+          "height": 3271,
+          "webp_saved": true
+        },
+        {
+          "source": "https://disk.yandex.ru/d/gdGOVCeiaqth1w/%D0%91%D0%B5%D0%BB%D1%8B%D0%B9%20%D1%84%D0%BE%D0%BD/%20%D0%A3%D0%B2%D0%B5%D0%BB%D0%B8%D1%87%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9%20%D0%BF%D0%BE%D1%80%D0%BE%D0%B3_2.jpg",
+          "error": "HTTP request returned status code 500:\nfile IO failure: LRC groups are unavailable in the local route table\n"
+        },
+        {
+          "source": "https://disk.yandex.ru/d/gdGOVCeiaqth1w/%D0%91%D0%B5%D0%BB%D1%8B%D0%B9%20%D1%84%D0%BE%D0%BD/%20%D0%A3%D0%B2%D0%B5%D0%BB%D0%B8%D1%87%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9%20%D0%BF%D0%BE%D1%80%D0%BE%D0%B3_3.jpg",
+          "error": "HTTP request returned status code 500:\nfile IO failure: LRC groups are unavailable in the local route table\n"
+        }
+      ]
+    }
+  },
+  "transport": [
+    {
+      "host": "cloud-api.yandex.net",
+      "ip": "213.180.204.127",
+      "status": 200
+    },
+    {
+      "host": "downloader.disk.yandex.ru",
+      "ip": "",
+      "status": 0
+    },
+    {
+      "host": "downloader.disk.yandex.ru",
+      "ip": "77.88.21.127",
+      "status": 500
+    },
+    {
+      "host": "cloud-api.yandex.net",
+      "ip": "213.180.204.127",
+      "status": 200
+    },
+    {
+      "host": "cloud-api.yandex.net",
+      "ip": "213.180.204.127",
+      "status": 200
+    },
+    {
+      "host": "cloud-api.yandex.net",
+      "ip": "213.180.204.127",
+      "status": 200
+    },
+    {
+      "host": "downloader.disk.yandex.ru",
+      "ip": "77.88.21.127",
+      "status": 302
+    },
+    {
+      "host": "mds.storage.yandex.net",
+      "ip": "213.180.204.158",
+      "status": 200
+    },
+    {
+      "host": "cloud-api.yandex.net",
+      "ip": "213.180.204.127",
+      "status": 200
+    },
+    {
+      "host": "downloader.disk.yandex.ru",
+      "ip": "",
+      "status": 0
+    },
+    {
+      "host": "downloader.disk.yandex.ru",
+      "ip": "77.88.21.127",
+      "status": 500
+    },
+    {
+      "host": "cloud-api.yandex.net",
+      "ip": "213.180.204.127",
+      "status": 200
+    },
+    {
+      "host": "downloader.disk.yandex.ru",
+      "ip": "",
+      "status": 0
+    },
+    {
+      "host": "downloader.disk.yandex.ru",
+      "ip": "77.88.21.127",
+      "status": 500
+    }
+  ],
+  "ipv4_control": {
+    "executed": true,
+    "result": "Volvo and numbered Acura files still failed with CDN HTTP 500 or connect timeout; base Acura original succeeded."
+  },
+  "actual_original_verification": {
+    "base_acura_sha256_matches_api_metadata": true,
+    "no_preview_or_zip": true,
+    "cache": "array",
+    "image_output": "/tmp/dvashop-supplier-live-output",
+    "database_used": false
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "date": "2026-10-31",
+  "php": "8.4.23",
+  "runs": {
+    "sqlite.xml": {
+      "tests": 595,
+      "assertions": 5441,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 28,
+      "time": 180.281097
+    },
+    "sqlite-followup.xml": {
+      "tests": 36,
+      "assertions": 89,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 22,
+      "time": 2.769628
+    },
+    "mysql-before-isolation-fix.xml": {
+      "tests": 533,
+      "assertions": 4538,
+      "errors": 57,
+      "failures": 32,
+      "skipped": 2,
+      "time": 728.02124
+    },
+    "mysql-full-after-isolation.xml": {
+      "tests": 533,
+      "assertions": 4970,
+      "errors": 1,
+      "failures": 0,
+      "skipped": 2,
+      "time": 883.81999
+    },
+    "mysql-ddl-followup.xml": {
+      "tests": 14,
+      "assertions": 89,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "time": 96.44181
+    },
+    "sqlite-performance.xml": {
+      "tests": 1,
+      "assertions": 16,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "time": 2.776025
+    },
+    "mysql-performance.xml": {
+      "tests": 1,
+      "assertions": 16,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "time": 55.216883
+    }
+  },
+  "sqlite_latest_coverage": {
+    "meaning": "Последний результат каждого уникального тестового случая из перечисленных прогонов, не один полный запуск",
+    "runs": [
+      "sqlite.xml",
+      "sqlite-followup.xml",
+      "sqlite-performance.xml"
+    ],
+    "tests": 595,
+    "passed": 567,
+    "skipped": 28,
+    "failed": 0,
+    "assertions": 5442
+  },
+  "mysql_latest_coverage": {
+    "meaning": "Последний результат каждого уникального тестового случая из перечисленных прогонов, не один полный запуск",
+    "runs": [
+      "mysql-full-after-isolation.xml",
+      "mysql-ddl-followup.xml",
+      "mysql-performance.xml"
+    ],
+    "tests": 533,
+    "passed": 531,
+    "skipped": 2,
+    "failed": 0,
+    "assertions": 4974
+  },
+  "mysql_scope": "Все Import + Filament/CatalogImportAuthorization, кроме трёх явно SQLite-only наборов: CatalogConfigurationImportTest, CatalogImportNewFormatTest, ProductionImportImageCompletionTest. Эти наборы выполнены на SQLite.",
+  "fixed_test_failures": [
+    "DNS fake для example.test в тесте резервного фото",
+    "Изоляция committed fixtures трёх MySQL-наборов через RefreshDatabaseState",
+    "MySQL DDL-fixture: внешние ключи на DROP и implicit commit, пересоздание тестовой схемы перед следующим тестом"
+  ],
+  "bulk_fixture": {
+    "identities": 2001,
+    "approved": 2000,
+    "preserved_skips": 1,
+    "queued_recalculations": 1,
+    "pending_after_recalculation": 0,
+    "repeat_without_extra_job": true
+  },
+  "performance_assertions": {
+    "bulk_plus_duplicate_seconds_lt": 5,
+    "livewire_summary_bytes_lt": 8000,
+    "public_vehicle_decisions_lte": 25,
+    "heavy_planner_in_http": false,
+    "full_livewire_snapshot_bytes_lt": 50000
+  },
+  "real_queue_small_synthetic_fixture": {
+    "upload_seconds": 0.04490026,
+    "summary_bytes": 1356,
+    "worker_attempts": 1,
+    "worker_seconds": 0.416500457,
+    "poll_during_confirmation_seconds": 0.08069495
+  },
+  "checks": {
+    "pint": "passed, 9 PHP files",
+    "git_diff_check": "passed"
+  },
+  "production_deploy": false,
+  "real_full_import": false,
+  "image_downloader_changed": false,
+  "artifacts": "JUnit-файлы сохранены локально рядом; в коммит входят README.md и results.json.",
+  "measured_2001_identity_fixture": {
+    "sqlite_bulk_plus_duplicate_seconds": 0.0097,
+    "mysql_bulk_plus_duplicate_seconds": 0.0752,
+    "full_livewire_snapshot_bytes_both_drivers": 5908
+  },
+  "input_excel_csv_changed": false
+}

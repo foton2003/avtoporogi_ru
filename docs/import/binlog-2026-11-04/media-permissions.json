@@ -1,0 +1,27 @@
+{
+  "local_only": true,
+  "root_prepare": {
+    "uid": 0,
+    "owner": 33,
+    "group": 33,
+    "mode": "2775"
+  },
+  "www_data_create": {
+    "uid": 33,
+    "gid": 33,
+    "image_owner": 33,
+    "bytes": 2514,
+    "exists": true
+  },
+  "scope": [
+    "public/catalog",
+    "public/catalog/defaults"
+  ],
+  "recursive_ownership_changes": false,
+  "root_create_new_file": {
+    "uid": 0,
+    "image_owner": 33,
+    "bytes": 2514,
+    "exists": true
+  }
+}

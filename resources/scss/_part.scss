@@ -1,0 +1,755 @@
+// ── Top: gallery + buy panel ────────────────────────────
+.part-top {
+    display: grid;
+    grid-template-columns: 607px minmax(0, 1fr);
+    gap: 40px;
+    margin-bottom: var(--section-gap);
+}
+
+// ── Gallery (Swiper) ────────────────────────────────────
+.part-gallery {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+}
+
+.part-gallery__main-wrap {
+    position: relative;
+}
+
+.part-gallery__main {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    aspect-ratio: 1 / 1;
+    border: 1px solid var(--color-border);
+    border-radius: 28px;
+    background-color: #fff;
+    overflow: hidden;
+}
+
+.part-gallery__main .part-gallery__slide {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    padding: 14%;
+}
+
+.part-gallery__slide img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    transform: scale(1.5);
+}
+
+.part-gallery__fav {
+    position: absolute;
+    top: 29px;
+    right: 29px;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 50px;
+    height: 50px;
+    padding: 0;
+    border: 0;
+    border-radius: 18px;
+    background-color: rgba(215, 215, 215, 0.33);
+    cursor: pointer;
+    opacity: 0.5;
+    transition: opacity 0.15s ease, background-color 0.15s ease, transform 0.15s ease;
+}
+
+.part-gallery__fav:hover,
+.part-gallery__fav.favorite-toggle--active {
+    opacity: 1;
+}
+
+.part-gallery__fav.favorite-toggle--active {
+    background-color: transparent;
+}
+
+// Active state is a solid red heart with no plate behind it. The icon in the
+// markup is only an outline, so it is masked out and repainted from the filled
+// silhouette instead.
+.part-gallery__fav.favorite-toggle--active img {
+    filter: none;
+    background-color: var(--color-danger);
+    mask: url('/img/product/heart-filled.svg') center / contain no-repeat;
+    -webkit-mask: url('/img/product/heart-filled.svg') center / contain no-repeat;
+}
+
+.part-gallery__fav[aria-busy='true'] {
+    cursor: wait;
+    transform: scale(0.92);
+}
+
+.part-gallery__fav:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 3px;
+}
+
+.part-gallery__fav img {
+    width: 24px;
+    height: 24px;
+}
+
+.part-gallery__pagination {
+    position: absolute;
+    bottom: 16px;
+    left: 0;
+    z-index: 2;
+    display: flex;
+    justify-content: center;
+    width: 100%;
+}
+
+.part-gallery__thumbs {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    height: 140px;
+    overflow: hidden;
+}
+
+.part-gallery__thumbs .part-gallery__thumb {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    padding: 24px;
+    border: 1px solid var(--color-border);
+    border-radius: 22px;
+    background-color: #fff;
+    cursor: pointer;
+    overflow: hidden;
+    transition: border-color 0.15s ease;
+}
+
+.part-gallery__thumb img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    transform: scale(1.5);
+}
+
+.swiper-slide-thumb-active.part-gallery__thumb {
+    border-color: var(--color-primary-dark);
+}
+
+// ── Buy panel ───────────────────────────────────────────
+.part-buy {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.part-buy__rating {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.part-stars {
+    display: inline-flex;
+    gap: 2px;
+    color: #f1c82e;
+}
+
+.part-stars svg {
+    width: 18px;
+    height: 18px;
+}
+
+.part-buy__reviews-link {
+    font-size: 14px;
+    color: var(--color-primary);
+    text-decoration: underline;
+}
+
+.part-buy__title {
+    margin-top: 16px;
+    font-family: var(--font-display);
+    font-weight: var(--fw-semibold);
+    font-size: 28px;
+    line-height: var(--lh-snug);
+    color: var(--color-primary-dark);
+}
+
+.part-buy__title-vehicle {
+    display: none;
+}
+
+.part-buy__article {
+    margin-top: 8px;
+    font-size: 14px;
+    color: var(--color-muted);
+}
+
+.part-buy__stock {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 8px;
+    font-family: var(--font-display);
+    font-weight: var(--fw-semibold);
+    font-size: 14px;
+}
+
+.part-buy__stock--in-stock {
+    color: #33ba27;
+}
+
+.part-buy__stock--out-of-stock {
+    color: var(--color-danger);
+}
+
+.part-buy__stock--pre-order {
+    color: var(--color-primary);
+}
+
+.part-buy__stock--unavailable {
+    color: var(--color-muted);
+}
+
+.part-buy__stock-icon {
+    display: none;
+}
+
+.part-buy__stock--in-stock .part-buy__stock-icon {
+    display: block;
+}
+
+.part-buy__stock svg {
+    width: 17px;
+    height: 17px;
+}
+
+.part-buy__price {
+    margin-top: 16px;
+    font-family: var(--font-display);
+    font-weight: var(--fw-bold);
+    font-size: 28px;
+    color: #f40b0b;
+}
+
+// ── Option groups ───────────────────────────────────────
+.part-option-group {
+    margin-top: 24px;
+}
+
+.part-option-group__label {
+    display: block;
+    margin-bottom: 8px;
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 20px;
+    color: var(--color-ink);
+}
+
+// Quantity stepper — same pill as the cart item counter.
+.part-qty {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 159px;
+    height: 68px;
+    padding: 8px 19px;
+    border: 1px solid var(--color-border);
+    border-radius: 48px;
+    background-color: var(--color-surface);
+    color: var(--color-primary-dark);
+}
+
+.part-qty__btn {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    color: var(--color-primary-dark);
+    line-height: 1;
+    cursor: pointer;
+}
+
+.part-qty__btn svg {
+    width: 100%;
+    height: 100%;
+}
+
+.part-qty__btn:disabled {
+    opacity: 0.45;
+    cursor: default;
+}
+
+.part-qty__value {
+    flex: 1 0 0;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--color-primary-dark);
+    font-family: 'Gilroy', system-ui, sans-serif;
+    font-weight: var(--fw-bold);
+    font-size: 26px;
+    line-height: 1.5;
+    text-align: center;
+}
+
+// Keep the single technical profile control available to the variant matrix only.
+.part-option-group[hidden] {
+    display: none;
+}
+
+// Profile tabs
+.part-tabs,
+.part-profile-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.part-tab {
+    min-width: 170px;
+    height: 36px;
+    padding: 0 16px;
+    border: 0.8px solid var(--color-ink);
+    border-radius: 10px;
+    font-family: var(--font-display);
+    font-weight: var(--fw-medium);
+    font-size: 16px;
+    color: var(--color-ink);
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.part-tab--active {
+    background-color: var(--color-ink);
+    color: var(--color-on-dark);
+}
+
+.part-profile-links .part-tab {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    max-width: 100%;
+    min-height: 36px;
+    height: auto;
+    padding-top: 6px;
+    padding-bottom: 6px;
+    text-align: center;
+    text-decoration: none;
+
+    &:hover:not(.part-tab--active) {
+        background-color: var(--color-ink);
+        color: var(--color-on-dark);
+    }
+
+    &:focus-visible {
+        outline: 2px solid var(--color-ink);
+        outline-offset: 3px;
+    }
+}
+
+// Custom radios
+.part-radios {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.part-radio {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+}
+
+.part-radio input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.part-radio__dot {
+    flex-shrink: 0;
+    width: 22px;
+    height: 22px;
+    border: 1px solid var(--color-muted);
+    border-radius: 50%;
+    background-color: #fff;
+    transition: border-color 0.15s ease;
+}
+
+.part-radio input:checked+.part-radio__dot {
+    border-color: var(--color-primary);
+    box-shadow: inset 0 0 0 1.6px #fff, inset 0 0 0 12px var(--color-primary);
+}
+
+.part-radio__label {
+    font-family: var(--font-display);
+    font-weight: var(--fw-medium);
+    font-size: 20px;
+    color: var(--color-primary-dark);
+}
+
+.part-radio input:focus-visible+.part-radio__dot {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+}
+
+// ── Delivery rows ───────────────────────────────────────
+.part-delivery {
+    margin-top: 24px;
+    border-radius: 8px;
+    overflow: hidden;
+
+    @media screen and (max-width: 1024px) {
+        display: none;
+    }
+}
+
+.part-delivery__row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    height: 49px;
+    padding: 0 16px 0 21px;
+    background-color: #e2e2e2;
+}
+
+.part-delivery__row:nth-child(even) {
+    background-color: #ededed;
+}
+
+.part-delivery__info {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-display);
+    font-weight: var(--fw-medium);
+    font-size: 14px;
+    color: var(--color-primary-dark);
+}
+
+.part-delivery__icon {
+    display: flex;
+    flex-shrink: 0;
+    width: 16px;
+    height: 16px;
+    color: var(--color-primary-dark);
+}
+
+.part-delivery__icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.part-delivery__more {
+    flex-shrink: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    font-family: var(--font-display);
+    font-weight: var(--fw-medium);
+    font-size: 14px;
+    color: #f40b0b;
+    white-space: nowrap;
+}
+
+// ── Actions ─────────────────────────────────────────────
+.part-buy__actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+.part-buy__cart {
+    flex: 1 1 180px;
+    min-width: 0;
+    height: 56px;
+    border-radius: var(--radius-pill);
+    font-family: var(--font-body);
+    font-size: var(--fs-base);
+}
+
+.part-buy__cart {
+    color: var(--color-on-dark);
+    background-image: linear-gradient(-83deg, #1750b7 15%, #022253 143%);
+}
+
+.part-buy__cart:hover {
+    opacity: 0.92;
+}
+
+// Explicit hidden state wins over the button and counter display rules.
+.part-buy__actions > [hidden] {
+    display: none;
+}
+
+.part-buy__actions .part-qty {
+    flex: 0 0 140px;
+    width: 140px;
+    height: 56px;
+    padding: 8px 12px;
+}
+
+.part-buy__actions :is(a, button):focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 3px;
+}
+
+// ── Description + specs ─────────────────────────────────
+.part-info {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px 109px;
+    margin-bottom: var(--section-gap);
+    padding: 64px;
+    border: 1px solid var(--color-border);
+    border-radius: 42px;
+    background-color: var(--color-surface);
+}
+
+.part-info__heading {
+    margin-bottom: 24px;
+    font-family: var(--font-display);
+    font-weight: var(--fw-semibold);
+    font-size: 28px;
+    color: var(--color-ink);
+}
+
+.part-desc {
+    font-family: var(--font-display);
+    font-weight: var(--fw-regular);
+    font-size: 14px;
+    line-height: 1.4;
+    color: var(--color-ink);
+}
+
+.part-desc+.part-desc {
+    margin-top: 20px;
+}
+
+.part-desc strong {
+    font-weight: var(--fw-semibold);
+}
+
+.part-specs {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.part-specs__row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    padding-bottom: 4px;
+    border-bottom: 0.5px solid var(--color-ink);
+}
+
+.part-specs__key {
+    font-family: var(--font-display);
+    font-weight: var(--fw-regular);
+    font-size: 16px;
+    color: var(--color-ink);
+}
+
+.part-specs__val {
+    font-family: var(--font-display);
+    font-weight: var(--fw-semibold);
+    font-size: 16px;
+    text-align: right;
+    color: var(--color-ink);
+}
+
+@media (max-width: 1200px) {
+    .part-info {
+        gap: 32px 48px;
+        padding: 32px;
+        border-radius: 28px;
+    }
+}
+
+@media (max-width: 768px) {
+    .part-info {
+        grid-template-columns: 1fr;
+        gap: 32px;
+        padding: 24px;
+    }
+
+    .part-info__heading {
+        margin-bottom: 16px;
+        font-size: 20px;
+    }
+}
+
+// ── Related products ────────────────────────────────────
+.part-related {
+    margin-bottom: 0;
+}
+
+.part-related__title {
+    margin-bottom: 24px;
+    font-family: var(--font-display);
+    font-weight: var(--fw-bold);
+    font-size: 32px;
+    color: var(--color-ink);
+}
+
+@media (max-width: 1200px) {
+    .part-top {
+        grid-template-columns: 1fr 1fr;
+        gap: 24px;
+    }
+}
+
+@media (max-width: 1024px) {
+    .part-top {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+
+    .part-gallery__thumbs {
+        display: none;
+    }
+
+}
+
+.part-page {
+    padding-bottom: 80px;
+}
+
+.part-page > :last-child {
+    margin-bottom: 0;
+}
+
+@media (max-width: 768px) {
+    .part-gallery .part-gallery__thumbs {
+        display: none;
+    }
+
+    .part-buy__title {
+        font-size: 20px;
+    }
+
+    .part-buy__title-full {
+        display: none;
+    }
+
+    .part-buy__title-vehicle {
+        display: inline;
+    }
+
+    .part-specs__row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+    }
+
+    .part-specs__val {
+        text-align: left;
+    }
+
+    .part-buy__price {
+        font-size: 30px;
+    }
+
+    .part-option-group__label {
+        font-size: 16px;
+    }
+
+    .part-tab,
+    .part-radio__label {
+        font-size: 16px;
+    }
+
+    .part-buy__actions {
+        gap: 8px;
+    }
+
+    .part-buy__cart {
+        font-size: 16px;
+    }
+
+    .part-related__title {
+        font-size: 20px;
+    }
+}
+
+// ── Delivery accordion (mobile) ─────────────────────────
+.part-accordion {
+    display: none;
+    margin-top: 24px;
+
+    @media screen and (max-width: 1024px) {
+        display: grid;
+        gap: 8px;
+    }
+}
+
+.part-accordion__item {
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    background: var(--color-surface);
+}
+
+.part-accordion__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 13px 12px;
+    font-family: var(--font-display);
+    font-weight: var(--fw-semibold);
+    font-size: 12px;
+    color: #1e2738;
+    cursor: pointer;
+    list-style: none;
+}
+
+.part-accordion__head::-webkit-details-marker {
+    display: none;
+}
+
+.part-accordion__icon {
+    display: flex;
+    flex-shrink: 0;
+    width: 11px;
+    height: 15px;
+    color: #1e2738;
+    transition: transform 0.2s ease;
+}
+
+.part-accordion__icon svg {
+    width: 100%;
+    height: 100%;
+}
+
+.part-accordion__item[open] .part-accordion__icon {
+    transform: rotate(180deg);
+}
+
+.part-accordion__body {
+    padding: 0 14px 14px 12px;
+    font-family: var(--font-body);
+    font-size: 12px;
+    line-height: 1.1;
+    color: var(--color-primary-dark);
+}
+
+.part-accordion__body p+p {
+    margin-top: 11px;
+}

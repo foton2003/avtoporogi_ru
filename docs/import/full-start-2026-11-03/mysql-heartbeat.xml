@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="Tests\Feature\Import\CatalogImportStartSafetyTest" file="tests/Feature/Import/CatalogImportStartSafetyTest.php" tests="2" assertions="16" errors="0" failures="0" skipped="0" time="58.381739">
+    <testsuite name="abandoned legacy starts are visible without writes and explicit reconciliation never resumes them" tests="2" assertions="16" errors="0" failures="0" skipped="0" time="58.381739">
+      <testcase name="abandoned legacy starts are visible without writes and explicit reconciliation never resumes them with data set &quot;(true)&quot;" file="tests/Feature/Import/CatalogImportStartSafetyTest.php::abandoned legacy starts are visible without writes and explicit reconciliation never resumes them with data set &quot;(true)&quot;" class="Tests\Feature\Import\CatalogImportStartSafetyTest" classname="Tests.Feature.Import.CatalogImportStartSafetyTest" assertions="8" time="58.128775"/>
+      <testcase name="abandoned legacy starts are visible without writes and explicit reconciliation never resumes them with data set &quot;(false)&quot;" file="tests/Feature/Import/CatalogImportStartSafetyTest.php::abandoned legacy starts are visible without writes and explicit reconciliation never resumes them with data set &quot;(false)&quot;" class="Tests\Feature\Import\CatalogImportStartSafetyTest" classname="Tests.Feature.Import.CatalogImportStartSafetyTest" assertions="8" time="0.252964"/>
+    </testsuite>
+  </testsuite>
+</testsuites>

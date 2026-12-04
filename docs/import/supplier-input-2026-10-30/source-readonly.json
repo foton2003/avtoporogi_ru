@@ -1,0 +1,66 @@
+{
+    "read_only": true,
+    "excel_sha256": "454880aa496b4289318e43d386ff9d5792775784ccf80e334c11bdb015b228df",
+    "csv_sha256": "055ae09e960c10220afe20aee70280ae53d6cb13cbdcea75acbec82de84a84d4",
+    "csv_valid_rows": 112,
+    "csv_errors": [],
+    "csv_blocked_types": [],
+    "excel_detail_headers": {
+        "porog\/standartnyi": "G: Порог стандартный",
+        "porog\/uvelichennyi": "H: Порог увеличенный",
+        "arka\/zadniaia": "L: Арка задняя",
+        "arka\/peredniaia": "M: Арка передняя",
+        "arka\/vnutrenniaia-zadniaia": "N: Арка внутренняя задняя",
+        "arka\/vnutrenniaia-peredniaia": "O: Арка внутренняя передняя",
+        "penka\/zadnei-dveri": "P: Пенка задней двери",
+        "penka\/perednei-dveri": "Q: Пенка передней двери",
+        "penka\/bagazhnika": "R: Пенка багажника",
+        "arka\/vnutrenniaia-universalnaia": "U: Барабан",
+        "lonzheron": "V: Лонжерон",
+        "tortsevaia-zaglushka": "W: Торцевая заглушка",
+        "remkomplekt-pola": "X: Ремкомплект пола",
+        "usilitel": "Y: Усилитель",
+        "soedinitel": "Z: Соединитель"
+    },
+    "coverage": {
+        "columns": 15,
+        "source_rows": 112,
+        "groups": 15,
+        "matched_paths": [
+            "porog\/standartnyi",
+            "porog\/uvelichennyi",
+            "arka\/zadniaia",
+            "arka\/peredniaia",
+            "arka\/vnutrenniaia-zadniaia",
+            "arka\/vnutrenniaia-peredniaia",
+            "penka\/zadnei-dveri",
+            "penka\/perednei-dveri",
+            "penka\/bagazhnika",
+            "arka\/vnutrenniaia-universalnaia",
+            "lonzheron",
+            "tortsevaia-zaglushka",
+            "remkomplekt-pola",
+            "usilitel",
+            "soedinitel"
+        ]
+    },
+    "valid_vehicle_rows": 2119,
+    "invalid_rows": [
+        {
+            "row": 2122,
+            "reason": "Не заполнены обязательные поля: поколение, годы выпуска."
+        },
+        {
+            "row": 2123,
+            "reason": "Не заполнены обязательные поля: поколение."
+        }
+    ],
+    "invalid_cells": [
+        {
+            "row": 1302,
+            "column": "P",
+            "value": "maver"
+        }
+    ],
+    "http_requests": 0
+}

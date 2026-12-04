@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="Tests\Feature\Import\ImportRunWriteAmplificationTest" file="tests/Feature/Import/ImportRunWriteAmplificationTest.php" tests="2" assertions="16" errors="0" failures="0" skipped="0" time="100.163730">
+    <testsuite name="terminal error or cancellation and its problem log commit together" tests="2" assertions="16" errors="0" failures="0" skipped="0" time="100.163730">
+      <testcase name="terminal error or cancellation and its problem log commit together with data set &quot;('fail', 'errors_count')&quot;" file="tests/Feature/Import/ImportRunWriteAmplificationTest.php::terminal error or cancellation and its problem log commit together with data set &quot;('fail', 'errors_count')&quot;" class="Tests\Feature\Import\ImportRunWriteAmplificationTest" classname="Tests.Feature.Import.ImportRunWriteAmplificationTest" assertions="8" time="99.880746"/>
+      <testcase name="terminal error or cancellation and its problem log commit together with data set &quot;('cancel', 'warnings_count')&quot;" file="tests/Feature/Import/ImportRunWriteAmplificationTest.php::terminal error or cancellation and its problem log commit together with data set &quot;('cancel', 'warnings_count')&quot;" class="Tests\Feature\Import\ImportRunWriteAmplificationTest" classname="Tests.Feature.Import.ImportRunWriteAmplificationTest" assertions="8" time="0.282984"/>
+    </testsuite>
+  </testsuite>
+</testsuites>

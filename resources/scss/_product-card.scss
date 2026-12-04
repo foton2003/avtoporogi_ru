@@ -1,0 +1,253 @@
+.product-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+    height: 100%;
+}
+
+.product-card__image {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    padding: 14%;
+    border-radius: 22px;
+    background-color: var(--color-surface);
+    overflow: hidden;
+}
+
+.product-card__image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transform: scale(1.5);
+}
+
+// The shared placeholder is a small square icon — it must not be blown up.
+.product-card__image img[src$="/img/placeholders/image.svg"] {
+    object-fit: contain;
+    transform: none;
+}
+
+// Measured from the card, not the image: the empty favourite <form> still takes
+// a flex slot, so the image starts one 13px gap lower. 29px = 16px on the image.
+.product-card__fav {
+    position: absolute;
+    top: 29px;
+    right: 23px;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    cursor: pointer;
+    opacity: 0.5;
+    transition: opacity 0.15s ease, background-color 0.15s ease, transform 0.15s ease;
+}
+
+.product-card__fav:hover,
+.product-card__fav.favorite-toggle--active {
+    opacity: 1;
+}
+
+// Active heart is a solid red silhouette: the icon's own grey pixels are pushed
+// out of the box and the masked background shows through instead. The filled
+// icon has a 32px canvas around the same heart, hence the 32px mask size.
+.product-card__fav.favorite-toggle--active img {
+    object-position: -9999px 0;
+    background-color: var(--color-danger);
+    mask: url('/img/product/heart-filled.svg') center / 32px 32px no-repeat;
+    -webkit-mask: url('/img/product/heart-filled.svg') center / 32px 32px no-repeat;
+}
+
+.product-card__fav[aria-busy='true'] {
+    cursor: wait;
+    transform: scale(0.92);
+}
+
+.product-card__fav:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 3px;
+}
+
+.product-card__fav img {
+    width: 24px;
+    height: 24px;
+}
+
+.product-card__row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+}
+
+// min-width/overflow-wrap keep a long title from growing its grid track and
+// dragging the whole row of cards out of alignment. The title itself is never
+// truncated — it wraps to as many lines as it needs.
+.product-card__name {
+    min-width: 0;
+    font-family: var(--font-display);
+    font-weight: var(--fw-semibold);
+    font-size: 18px;
+    line-height: var(--lh-snug);
+    color: var(--color-ink);
+}
+
+.product-card__price {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: flex-end;
+    font-family: var(--font-display);
+    font-weight: 800;
+    width: 100%;
+    font-size: 18px;
+    color: var(--color-primary);
+    white-space: nowrap;
+    text-align: right;
+
+}
+
+.product-card__price--sale {
+    color: #f40b0b;
+}
+
+.product-card__old {
+    font-family: var(--font-body);
+    font-weight: var(--fw-semibold);
+    font-size: 18px;
+    color: #a7a7a7;
+    margin-left: auto;
+    text-decoration: line-through;
+}
+
+.product-card__more,
+.product-card__buy {
+    width: 100%;
+    height: 60px;
+    font-family: var(--font-form);
+    font-size: 18px;
+}
+
+.product-card__more {
+    margin-top: auto;
+}
+
+.product-card__buy {
+    color: var(--color-on-dark);
+    background-image: linear-gradient(-83deg, #1750b7 15%, #022253 143%);
+}
+
+.product-card__buy:hover {
+    opacity: 0.92;
+}
+
+.product-card__buy-short {
+    display: none;
+}
+
+
+@media screen and (max-width: 1200px) {
+    .product-card__row {
+        margin-bottom: 0;
+
+    }
+}
+
+
+@media (max-width: 768px) {
+    .product-card {
+        gap: 8px;
+        padding: 0 13px 13px;
+        border: 1px solid rgba(229, 231, 235, 0.9);
+        border-radius: 16px;
+        background-color: rgba(255, 255, 255, 0.65);
+        box-shadow: 0 18px 40px rgba(17, 24, 39, 0.06);
+        overflow: hidden;
+    }
+
+    .product-card__image {
+        aspect-ratio: auto;
+        height: 193px;
+        margin: 0 -13px;
+        padding: 0;
+        border-radius: 0;
+        background-color: #fff;
+    }
+
+    .product-card__image img {
+        transform: none;
+    }
+
+    .product-card__fav {
+        top: 12px;
+        right: 12px;
+    }
+
+    .product-card__row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+        margin-top: 4px;
+    }
+
+    .product-card__name {
+        font-weight: var(--fw-regular);
+        font-size: 14px;
+        color: var(--color-primary-dark);
+    }
+
+    // Price: current + old inline on one row.
+    .product-card__price {
+        flex-direction: row;
+        align-items: baseline;
+        gap: 8px;
+        font-size: 20px;
+    }
+
+    .product-card__old {
+        font-size: 13px;
+    }
+
+    .product-card__more,
+    .product-card__buy {
+        height: 36px;
+        font-size: 14px;
+        border-radius: 999px;
+    }
+
+    .product-card__buy {
+        box-shadow: 0 14px 13px rgba(31, 79, 191, 0.24);
+    }
+
+    .product-card__buy-full {
+        display: none;
+    }
+
+    .product-card__buy-short {
+        display: inline;
+        font-size: 14px;
+    }
+}
+
+// The whole card is the link to the product: the title stretches over it,
+// so the favourite toggle and the cart form stay clickable above it.
+.product-card__name::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+}
+
+.product-card__more,
+.product-card [data-cart-add],
+.product-card__buy {
+    position: relative;
+    z-index: 2;
+}

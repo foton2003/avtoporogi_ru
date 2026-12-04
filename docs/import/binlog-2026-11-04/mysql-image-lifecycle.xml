@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="CLI Arguments" tests="3" assertions="26" errors="0" failures="0" skipped="0" time="156.349233">
+    <testsuite name="Tmp\binlogmysql\ImportImageLifecycleMySqlTest" file="/tmp/binlog-mysql/ImportImageLifecycleMySqlTest.php" tests="3" assertions="26" errors="0" failures="0" skipped="0" time="156.349233">
+      <testcase name="mysql image result and counter remain invisible until commit and recovery waits for that transaction" file="/tmp/binlog-mysql/ImportImageLifecycleMySqlTest.php::mysql image result and counter remain invisible until commit and recovery waits for that transaction" class="Tmp\binlogmysql\ImportImageLifecycleMySqlTest" classname="Tmp.binlogmysql.ImportImageLifecycleMySqlTest" assertions="8" time="155.474731"/>
+      <testcase name="two concurrent mysql result commits count one image only" file="/tmp/binlog-mysql/ImportImageLifecycleMySqlTest.php::two concurrent mysql result commits count one image only" class="Tmp\binlogmysql\ImportImageLifecycleMySqlTest" classname="Tmp.binlogmysql.ImportImageLifecycleMySqlTest" assertions="9" time="0.437687"/>
+      <testcase name="two concurrent mysql recoveries enqueue one replacement for a lost task" file="/tmp/binlog-mysql/ImportImageLifecycleMySqlTest.php::two concurrent mysql recoveries enqueue one replacement for a lost task" class="Tmp\binlogmysql\ImportImageLifecycleMySqlTest" classname="Tmp.binlogmysql.ImportImageLifecycleMySqlTest" assertions="9" time="0.436815"/>
+    </testsuite>
+  </testsuite>
+</testsuites>

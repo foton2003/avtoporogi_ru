@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="Tests\Feature\Import\ImportRunWriteAmplificationTest" file="tests/Feature/Import/ImportRunWriteAmplificationTest.php" tests="3" assertions="27" errors="0" failures="0" skipped="0" time="1.353450">
+    <testsuite name="terminal error or cancellation and its problem log commit together" tests="2" assertions="18" errors="0" failures="0" skipped="0" time="0.765394">
+      <testcase name="terminal error or cancellation and its problem log commit together with data set &quot;('fail', 'errors_count')&quot;" file="tests/Feature/Import/ImportRunWriteAmplificationTest.php::terminal error or cancellation and its problem log commit together with data set &quot;('fail', 'errors_count')&quot;" class="Tests\Feature\Import\ImportRunWriteAmplificationTest" classname="Tests.Feature.Import.ImportRunWriteAmplificationTest" assertions="9" time="0.511453"/>
+      <testcase name="terminal error or cancellation and its problem log commit together with data set &quot;('cancel', 'warnings_count')&quot;" file="tests/Feature/Import/ImportRunWriteAmplificationTest.php::terminal error or cancellation and its problem log commit together with data set &quot;('cancel', 'warnings_count')&quot;" class="Tests\Feature\Import\ImportRunWriteAmplificationTest" classname="Tests.Feature.Import.ImportRunWriteAmplificationTest" assertions="9" time="0.253941"/>
+    </testsuite>
+    <testcase name="one failed FULL row commits the terminal archive warning and failure exactly once" file="tests/Feature/Import/ImportRunWriteAmplificationTest.php::one failed FULL row commits the terminal archive warning and failure exactly once" class="Tests\Feature\Import\ImportRunWriteAmplificationTest" classname="Tests.Feature.Import.ImportRunWriteAmplificationTest" assertions="9" time="0.588056"/>
+  </testsuite>
+</testsuites>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="Tests\Feature\Import\CatalogImportStartPerformanceTest" file="tests/Feature/Import/CatalogImportStartPerformanceTest.php" tests="1" assertions="9" errors="0" failures="0" skipped="0" time="37.463477">
+    <testcase name="representative FULL start records phase times memory and SQL counts" file="tests/Feature/Import/CatalogImportStartPerformanceTest.php::representative FULL start records phase times memory and SQL counts" class="Tests\Feature\Import\CatalogImportStartPerformanceTest" classname="Tests.Feature.Import.CatalogImportStartPerformanceTest" assertions="9" time="37.463477"/>
+  </testsuite>
+</testsuites>

@@ -1,0 +1,60 @@
+.homepage-banners {
+  margin-top: 18px;
+  margin-bottom: 18px;
+
+  &__swiper {
+    overflow: hidden;
+    border-radius: 20px;
+    background: #edf1f7;
+  }
+
+  &__media, &__media picture, &__media img {
+    display: block;
+    width: 100%;
+  }
+
+  &__media img {
+    aspect-ratio: 16 / 5;
+    object-fit: contain;
+  }
+
+  &__pagination {
+    --swiper-pagination-bullet-horizontal-gap: 0px;
+
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 8px;
+
+    .swiper-pagination-bullet {
+      display: grid;
+      place-items: center;
+      width: 16px;
+      height: 26px;
+      background: transparent;
+      opacity: 1;
+
+      &::before {
+        content: '';
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--color-muted);
+      }
+
+      &:focus-visible {
+        outline: 2px solid var(--color-primary);
+        outline-offset: -2px;
+      }
+    }
+
+    .swiper-pagination-bullet-active::before {
+      background: var(--color-danger);
+    }
+  }
+
+  @media (max-width: 767px) {
+    &__swiper { border-radius: 12px; }
+    &__media img { aspect-ratio: 4 / 3; }
+  }
+}

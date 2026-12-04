@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="Tmp\reviewtests\ImportImageLifecycleMySqlTest" file="/tmp/review-tests/ImportImageLifecycleMySqlTest.php" tests="3" assertions="29" errors="0" failures="0" skipped="0" time="391.876545">
+    <testcase name="mysql image result and counter remain invisible until commit and recovery waits for that transaction" file="/tmp/review-tests/ImportImageLifecycleMySqlTest.php::mysql image result and counter remain invisible until commit and recovery waits for that transaction" class="Tmp\reviewtests\ImportImageLifecycleMySqlTest" classname="Tmp.reviewtests.ImportImageLifecycleMySqlTest" assertions="9" time="387.688874"/>
+    <testcase name="two concurrent mysql result commits count one image only" file="/tmp/review-tests/ImportImageLifecycleMySqlTest.php::two concurrent mysql result commits count one image only" class="Tmp\reviewtests\ImportImageLifecycleMySqlTest" classname="Tmp.reviewtests.ImportImageLifecycleMySqlTest" assertions="10" time="2.096572"/>
+    <testcase name="two concurrent mysql recoveries enqueue one replacement for a lost task" file="/tmp/review-tests/ImportImageLifecycleMySqlTest.php::two concurrent mysql recoveries enqueue one replacement for a lost task" class="Tmp\reviewtests\ImportImageLifecycleMySqlTest" classname="Tmp.reviewtests.ImportImageLifecycleMySqlTest" assertions="10" time="2.091099"/>
+  </testsuite>
+</testsuites>

@@ -1,0 +1,17 @@
+{
+    "settings": {
+        "version": "8.4.10",
+        "format": "ROW",
+        "row_image": "FULL",
+        "compression": 0
+    },
+    "schema": "dvashop_image_bench_0c86cb56b8db",
+    "registrations": 2000,
+    "queued_images": 2000,
+    "task_logs": 2000,
+    "legacy_keys": 0,
+    "binlog_bytes": 3724676,
+    "queries": 12001,
+    "seconds": 43.100785347,
+    "peak_bytes": 59244544
+}

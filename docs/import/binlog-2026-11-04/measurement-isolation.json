@@ -1,0 +1,32 @@
+{
+  "after-unbatched.json": {
+    "binlog": "binlog.000508",
+    "start": 44237371,
+    "end": 47247612,
+    "bytes": 3010241,
+    "event_counts": {
+      "Anonymous_Gtid": 2527,
+      "Query": 2527,
+      "Table_map": 5054,
+      "Write_rows": 2527,
+      "Update_rows": 2527,
+      "Xid": 2527
+    },
+    "foreign_table_maps": 0
+  },
+  "after-final.json": {
+    "binlog": "binlog.000509",
+    "start": 33756188,
+    "end": 34169629,
+    "bytes": 413441,
+    "event_counts": {
+      "Anonymous_Gtid": 127,
+      "Query": 127,
+      "Table_map": 254,
+      "Write_rows": 127,
+      "Update_rows": 127,
+      "Xid": 127
+    },
+    "foreign_table_maps": 0
+  }
+}

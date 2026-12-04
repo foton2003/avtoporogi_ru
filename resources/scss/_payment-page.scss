@@ -1,0 +1,127 @@
+.payment-page {
+    padding-bottom: var(--section-gap);
+}
+
+.payment-page__title {
+    margin-top: 72px;
+    font-family: var(--font-display);
+    font-weight: var(--fw-bold);
+    font-size: var(--fs-4xl);
+    line-height: var(--lh-tight);
+    text-align: center;
+    text-transform: uppercase;
+    color: var(--color-primary-dark);
+}
+
+.payment-page__grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 16px;
+    margin-top: 36px;
+}
+
+.payment-page__card {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    flex: 0 0 calc((100% - 32px) / 3);
+    min-width: 0;
+    padding: 40px 24px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-2xl);
+    background-color: var(--color-surface);
+}
+
+.payment-page__card-head {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+}
+
+.payment-page__icon {
+    height: 80px;
+    width: auto;
+}
+
+.payment-page__card-title {
+    font-family: var(--font-display);
+    font-weight: var(--fw-semibold);
+    font-size: 24px;
+    line-height: var(--lh-snug);
+    color: var(--color-ink);
+}
+
+.payment-page__card-text {
+    margin-top: 18px;
+    max-width: 376px;
+    overflow-wrap: anywhere;
+    font-family: var(--font-display);
+    font-weight: var(--fw-regular);
+    font-size: 16px;
+    line-height: 1.4;
+    color: var(--color-ink);
+}
+
+@media (max-width: 1200px) {
+    .payment-page__card {
+        padding: 40px 28px;
+    }
+
+    .payment-page__card-title {
+        font-size: 22px;
+    }
+
+    .payment-page__card-text {
+        font-size: 16px;
+    }
+}
+
+@media (max-width: 768px) {
+    .payment-page {
+        margin-top: 12px;
+    }
+
+    .payment-page__title {
+        margin-top: 22px;
+        font-size: 22px;
+        letter-spacing: 0.22px;
+    }
+
+    .payment-page__grid {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 4px;
+        margin-top: 16px;
+    }
+
+    .payment-page__card {
+        padding: 13px 18px;
+        border-radius: 12px;
+    }
+
+    .payment-page__card-head {
+        flex-direction: row;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .payment-page__icon {
+        height: 32px;
+        width: 29px;
+        object-fit: contain;
+    }
+
+    .payment-page__card-title {
+        font-size: 14px;
+        line-height: normal;
+    }
+
+    .payment-page__card-text {
+        margin-top: 12px;
+        max-width: none;
+        font-size: 12px;
+    }
+}

@@ -1,0 +1,9 @@
+{
+  "schema": "dvashop_binlog_bench_7841804b61",
+  "counts": [
+    {
+      "catalog_guards": "54",
+      "payload_parent_guards": "2"
+    }
+  ]
+}

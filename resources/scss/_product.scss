@@ -1,0 +1,372 @@
+// ── Head: car thumb + title + meta ──────────────────────
+.product-head {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    margin-bottom: 32px;
+}
+
+// Mobile-only parts search bar.
+.car-search {
+    display: none;
+}
+
+@media (max-width: 768px) {
+    .car-search {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        height: 47px;
+        margin-bottom: 8px;
+        padding: 2px 2px 2px 16px;
+        border-radius: 47px;
+        background-color: var(--color-surface);
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.11);
+    }
+
+    .car-search__input {
+        flex: 1;
+        min-width: 0;
+        border: none;
+        background: transparent;
+        font-family: var(--font-body);
+        font-size: 12px;
+        color: var(--color-muted);
+    }
+
+    .car-search__input::placeholder {
+        color: var(--color-muted);
+        opacity: 0.74;
+    }
+
+    .car-search__input:focus {
+        outline: none;
+    }
+
+    .car-search__submit {
+        flex-shrink: 0;
+        width: 93px;
+        height: 100%;
+        padding: 0 24px;
+        font-size: 12px;
+        border-radius: 60px;
+    }
+}
+
+.product-head__thumb {
+    flex-shrink: 0;
+    width: 349px;
+    height: 235px;
+    border-radius: var(--radius-2xl);
+    overflow: hidden;
+    background-color: #d2d2d2;
+}
+
+.product-head__thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.product-head__title {
+    font-family: var(--font-display);
+    font-weight: var(--fw-semibold);
+    font-size: 48px;
+    line-height: var(--lh-snug);
+    color: var(--color-primary-dark);
+}
+
+.product-head__meta {
+    margin-top: 16px;
+    font-size: var(--fs-xl);
+    color: var(--color-ink);
+}
+
+// ── Layout: sidebar + grid ──────────────────────────────
+.product-layout {
+    display: grid;
+    grid-template-columns: 349px 1fr;
+    gap: 24px;
+    margin-bottom: 56px;
+}
+
+// ── Sidebar category nav ────────────────────────────────
+// Panel is transparent in flow on desktop/tablet; becomes a card in the
+// mobile dropdown (< 768px).
+.catalog-nav__panel {
+    display: contents;
+}
+
+// Positioning context for the mobile dropdown. Above 768px it must not exist
+// as a box at all, or it would break the sidebar/grid columns.
+.catalog-dropdown {
+    display: contents;
+}
+
+// Mobile trigger button — only shown < 768px.
+.catalog-trigger {
+    position: relative;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 14px 20px;
+    border: 2px solid var(--color-border);
+    border-radius: 999px;
+    background-color: var(--color-surface);
+    box-shadow: 0 10px 11px rgba(17, 24, 39, 0.06);
+    font-family: var(--font-body);
+    font-weight: var(--fw-medium);
+    font-size: 12px;
+    color: #111827;
+}
+
+.catalog-trigger svg {
+    position: absolute;
+    top: 50%;
+    right: 20px;
+    transform: translateY(-50%);
+    width: 18px;
+    height: 24px;
+    color: var(--color-primary);
+}
+
+.catalog-nav {
+    align-self: start;
+    padding: 20px 0;
+    border-radius: 28px;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    backdrop-filter: blur(8px) saturate(1.3);
+    -webkit-backdrop-filter: blur(8px) saturate(1.3);
+    box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.6),
+        0 8px 24px rgba(2, 34, 83, 0.08);
+}
+
+.catalog-nav__list {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding-left: 24px;
+}
+
+.catalog-nav__link {
+    display: inline-block;
+    padding: 10px;
+    border-bottom: 1px solid var(--color-muted);
+    font-family: var(--font-display);
+    font-weight: var(--fw-regular);
+    font-size: var(--fs-base);
+    line-height: 1.92;
+    color: var(--color-ink);
+    transition: color 0.15s ease;
+}
+
+.catalog-nav__link:hover {
+    color: var(--color-primary);
+}
+
+.catalog-nav__link--active {
+    color: var(--color-primary);
+}
+
+// Collapsible header + "Все элементы" — only used below 1200px
+.catalog-nav__bar {
+    display: none;
+}
+
+.catalog-nav__link--all {
+    display: none;
+}
+
+@media (max-width: 1200px) {
+    .catalog-nav {
+        padding: 16px;
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-lg);
+        background: var(--color-surface);
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+        box-shadow: 0 8px 24px rgba(2, 34, 83, 0.06);
+    }
+
+    .catalog-nav__bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 12px;
+    }
+
+    .catalog-nav__title {
+        font-family: var(--font-display);
+        font-weight: var(--fw-bold);
+        font-size: var(--fs-base);
+        color: var(--color-primary);
+    }
+
+    .catalog-nav__toggle {
+        font-size: var(--fs-base);
+        color: var(--color-primary);
+    }
+
+    .catalog-nav__list {
+        align-items: stretch;
+        gap: 2px;
+        padding-left: 0;
+    }
+
+    .catalog-nav__link {
+        display: block;
+        padding: 12px 16px;
+        border-bottom: none;
+        line-height: var(--lh-snug);
+    }
+
+    .catalog-nav__link--all {
+        display: block;
+    }
+
+    // The outlined pill marks the active category, wherever it sits in the list.
+    .catalog-nav__link--active {
+        border: 1px solid var(--color-primary);
+        border-radius: var(--radius-md);
+        color: var(--color-primary);
+    }
+
+    .catalog-nav[data-collapsed] .catalog-nav__list {
+        display: none;
+    }
+}
+
+// Mobile: sidebar becomes a dropdown anchored under the trigger.
+@media (max-width: 768px) {
+    .catalog-dropdown {
+        display: block;
+        position: relative;
+        z-index: 20;
+    }
+
+    .catalog-trigger {
+        display: flex;
+    }
+
+    .catalog-trigger svg {
+        transition: transform 0.15s ease;
+    }
+
+    .catalog-trigger[aria-expanded='true'] svg {
+        transform: translateY(-50%) rotate(180deg);
+    }
+
+    .catalog-nav {
+        position: absolute;
+        top: calc(100% + 8px);
+        left: 0;
+        right: 0;
+        display: none;
+        padding: 0;
+        border: none;
+        border-radius: 0;
+        background: none;
+        box-shadow: none;
+    }
+
+    .catalog-nav[data-open] {
+        display: block;
+    }
+
+    .catalog-nav__panel {
+        display: block;
+        max-height: 60vh;
+        overflow-y: auto;
+        padding: 16px;
+        border: 1px solid var(--color-border);
+        border-radius: 20px;
+        background-color: var(--color-surface);
+        box-shadow: 0 16px 48px rgba(2, 34, 83, 0.18);
+    }
+}
+
+// ── Products grid ───────────────────────────────────────
+.products {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+@media (max-width: 1200px) {
+    .product-head__thumb {
+        width: 300px;
+        height: 210px;
+    }
+
+    .product-head__title {
+        font-size: 32px;
+        text-transform: uppercase;
+    }
+
+    .product-head__meta {
+        font-size: var(--fs-lg);
+    }
+
+    .product-layout {
+        grid-template-columns: 300px 1fr;
+    }
+
+    .products {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 900px) {
+    .product-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .product-head {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 16px;
+        margin-bottom: 8px;
+        text-align: center;
+    }
+
+    .product-head__info {
+        order: -1;
+    }
+
+    .product-head__thumb {
+        width: 100%;
+        height: 180px;
+        border-radius: var(--radius-lg);
+    }
+
+    .product-head__title {
+        font-size: 16px;
+        font-weight: var(--fw-bold);
+    }
+
+    .product-head__title-details {
+        display: block;
+    }
+
+    .product-head__meta {
+        margin-top: 8px;
+        font-size: 12px;
+    }
+
+    .product-page {
+        padding-bottom: 80px;
+    }
+
+    .product-page > :last-child {
+        margin-bottom: 0;
+    }
+
+    .products {
+        gap: 8px;
+    }
+}

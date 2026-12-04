@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="Tests\Feature\Import\ImportRunWriteAmplificationTest" file="tests/Feature/Import/ImportRunWriteAmplificationTest.php" tests="8" assertions="37" errors="0" failures="8" skipped="0" time="3.911192">
+    <testsuite name="one row registers each image key exactly once and can finish images" tests="2" assertions="11" errors="0" failures="2" skipped="0" time="1.311538">
+      <testcase name="one row registers each image key exactly once and can finish images with data set &quot;('product')&quot;" file="tests/Feature/Import/ImportRunWriteAmplificationTest.php::one row registers each image key exactly once and can finish images with data set &quot;('product')&quot;" class="Tests\Feature\Import\ImportRunWriteAmplificationTest" classname="Tests.Feature.Import.ImportRunWriteAmplificationTest" assertions="5" time="0.858174">
+        <failure type="PHPUnit\Framework\ExpectationFailedException">one row registers each image key exactly once and can finish images with data set "('product')"Failed asserting that true is false.
+at tests/Feature/Import/ImportRunWriteAmplificationTest.php:404
+at app/Services/ImportLogger.php:73
+at app/Services/ImportRunStats.php:41
+at vendor/laravel/framework/src/Illuminate/Database/Concerns/ManagesTransactions.php:35
+at vendor/laravel/framework/src/Illuminate/Database/DatabaseManager.php:502
+at vendor/laravel/framework/src/Illuminate/Support/Facades/Facade.php:364
+at app/Services/ImportRunStats.php:38
+at app/Services/ImportLogger.php:69
+at app/Services/Import/ImportRowCommit.php:24
+at vendor/laravel/framework/src/Illuminate/Database/Concerns/ManagesTransactions.php:35
+at vendor/laravel/framework/src/Illuminate/Database/DatabaseManager.php:502
+at vendor/laravel/framework/src/Illuminate/Support/Facades/Facade.php:364
+at app/Services/Import/ImportRowCommit.php:15
+at tests/Feature/Import/ImportRunWriteAmplificationTest.php:402</failure>
+      </testcase>
+      <testcase name="one row registers each image key exactly once and can finish images with data set &quot;('vehicle')&quot;" file="tests/Feature/Import/ImportRunWriteAmplificationTest.php::one row registers each image key exactly once and can finish images with data set &quot;('vehicle')&quot;" class="Tests\Feature\Import\ImportRunWriteAmplificationTest" classname="Tests.Feature.Import.ImportRunWriteAmplificationTest" assertions="6" time="0.453363">
+        <failure type="PHPUnit\Framework\ExpectationFailedException">one row registers each image key exactly once and can finish images with data set "('vehicle')"Failed asserting that 0 is identical to 1.
+at tests/Feature/Import/ImportRunWriteAmplificationTest.php:405
+at app/Services/ImportLogger.php:73
+at app/Services/ImportRunStats.php:41
+at vendor/laravel/framework/src/Illuminate/Database/Concerns/ManagesTransactions.php:35
+at vendor/laravel/framework/src/Illuminate/Database/DatabaseManager.php:502
+at vendor/laravel/framework/src/Illuminate/Support/Facades/Facade.php:364
+at app/Services/ImportRunStats.php:38
+at app/Services/ImportLogger.php:69
+at app/Services/Import/ImportRowCommit.php:24
+at vendor/laravel/framework/src/Illuminate/Database/Concerns/ManagesTransactions.php:35
+at vendor/laravel/framework/src/Illuminate/Database/DatabaseManager.php:502
+at vendor/laravel/framework/src/Illuminate/Support/Facades/Facade.php:364
+at app/Services/Import/ImportRowCommit.php:15
+at tests/Feature/Import/ImportRunWriteAmplificationTest.php:402</failure>
+      </testcase>
+    </testsuite>
+    <testsuite name="terminal transitions ignore stale run objects" tests="6" assertions="26" errors="0" failures="6" skipped="0" time="2.599654">
+      <testcase name="terminal transitions ignore stale run objects with data set &quot;('cancel') / (App\Enums\ImportRunStatus Enum (Done, 'done'))&quot;" file="tests/Feature/Import/ImportRunWriteAmplificationTest.php::terminal transitions ignore stale run objects with data set &quot;('cancel') / (App\Enums\ImportRunStatus Enum (Done, 'done'))&quot;" class="Tests\Feature\Import\ImportRunWriteAmplificationTest" classname="Tests.Feature.Import.ImportRunWriteAmplificationTest" assertions="4" time="0.488234">
+        <failure type="PHPUnit\Framework\ExpectationFailedException">terminal transitions ignore stale run objects with data set "('cancel') / (App\Enums\ImportRunStatus Enum (Done, 'done'))"Failed asserting that two variables reference the same object.
+at tests/Feature/Import/ImportRunWriteAmplificationTest.php:422</failure>
+      </testcase>
+      <testcase name="terminal transitions ignore stale run objects with data set &quot;('cancel') / (App\Enums\ImportRunStatus Enum (Failed, 'failed'))&quot;" file="tests/Feature/Import/ImportRunWriteAmplificationTest.php::terminal transitions ignore stale run objects with data set &quot;('cancel') / (App\Enums\ImportRunStatus Enum (Failed, 'failed'))&quot;" class="Tests\Feature\Import\ImportRunWriteAmplificationTest" classname="Tests.Feature.Import.ImportRunWriteAmplificationTest" assertions="4" time="0.389018">
+        <failure type="PHPUnit\Framework\ExpectationFailedException">terminal transitions ignore stale run objects with data set "('cancel') / (App\Enums\ImportRunStatus Enum (Failed, 'failed'))"Failed asserting that two variables reference the same object.
+at tests/Feature/Import/ImportRunWriteAmplificationTest.php:422</failure>
+      </testcase>
+      <testcase name="terminal transitions ignore stale run objects with data set &quot;('cancel') / (App\Enums\ImportRunStatus Enum (Canceled, 'canceled'))&quot;" file="tests/Feature/Import/ImportRunWriteAmplificationTest.php::terminal transitions ignore stale run objects with data set &quot;('cancel') / (App\Enums\ImportRunStatus Enum (Canceled, 'canceled'))&quot;" class="Tests\Feature\Import\ImportRunWriteAmplificationTest" classname="Tests.Feature.Import.ImportRunWriteAmplificationTest" assertions="5" time="0.398467">
+        <failure type="PHPUnit\Framework\ExpectationFailedException">terminal transitions ignore stale run objects with data set "('cancel') / (App\Enums\ImportRunStatus Enum (Canceled, 'canceled'))"Failed asserting that 1 is identical to 0.
+at tests/Feature/Import/ImportRunWriteAmplificationTest.php:422</failure>
+      </testcase>
+      <testcase name="terminal transitions ignore stale run objects with data set &quot;('fail') / (App\Enums\ImportRunStatus Enum (Done, 'done'))&quot;" file="tests/Feature/Import/ImportRunWriteAmplificationTest.php::terminal transitions ignore stale run objects with data set &quot;('fail') / (App\Enums\ImportRunStatus Enum (Done, 'done'))&quot;" class="Tests\Feature\Import\ImportRunWriteAmplificationTest" classname="Tests.Feature.Import.ImportRunWriteAmplificationTest" assertions="4" time="0.423954">
+        <failure type="PHPUnit\Framework\ExpectationFailedException">terminal transitions ignore stale run objects with data set "('fail') / (App\Enums\ImportRunStatus Enum (Done, 'done'))"Failed asserting that two variables reference the same object.
+at tests/Feature/Import/ImportRunWriteAmplificationTest.php:422</failure>
+      </testcase>
+      <testcase name="terminal transitions ignore stale run objects with data set &quot;('fail') / (App\Enums\ImportRunStatus Enum (Failed, 'failed'))&quot;" file="tests/Feature/Import/ImportRunWriteAmplificationTest.php::terminal transitions ignore stale run objects with data set &quot;('fail') / (App\Enums\ImportRunStatus Enum (Failed, 'failed'))&quot;" class="Tests\Feature\Import\ImportRunWriteAmplificationTest" classname="Tests.Feature.Import.ImportRunWriteAmplificationTest" assertions="5" time="0.460071">
+        <failure type="PHPUnit\Framework\ExpectationFailedException">terminal transitions ignore stale run objects with data set "('fail') / (App\Enums\ImportRunStatus Enum (Failed, 'failed'))"Failed asserting that 1 is identical to 0.
+at tests/Feature/Import/ImportRunWriteAmplificationTest.php:422</failure>
+      </testcase>
+      <testcase name="terminal transitions ignore stale run objects with data set &quot;('fail') / (App\Enums\ImportRunStatus Enum (Canceled, 'canceled'))&quot;" file="tests/Feature/Import/ImportRunWriteAmplificationTest.php::terminal transitions ignore stale run objects with data set &quot;('fail') / (App\Enums\ImportRunStatus Enum (Canceled, 'canceled'))&quot;" class="Tests\Feature\Import\ImportRunWriteAmplificationTest" classname="Tests.Feature.Import.ImportRunWriteAmplificationTest" assertions="4" time="0.439910">
+        <failure type="PHPUnit\Framework\ExpectationFailedException">terminal transitions ignore stale run objects with data set "('fail') / (App\Enums\ImportRunStatus Enum (Canceled, 'canceled'))"Failed asserting that two variables reference the same object.
+at tests/Feature/Import/ImportRunWriteAmplificationTest.php:422</failure>
+      </testcase>
+    </testsuite>
+  </testsuite>
+</testsuites>

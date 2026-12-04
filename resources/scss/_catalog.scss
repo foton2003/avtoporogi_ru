@@ -1,0 +1,204 @@
+.catalog-search {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 60px;
+}
+
+.catalog-search__form {
+    display: flex;
+    align-items: center;
+    flex: 1;
+    min-width: 320px;
+    height: 64px;
+
+    background-color: var(--color-surface);
+    border-radius: 79px;
+}
+
+.catalog-search__input {
+    flex: 1;
+    min-width: 0;
+    padding-left: 32px;
+    border: none;
+    background: transparent;
+    font-family: var(--font-body);
+    font-size: var(--fs-base);
+    color: var(--color-ink);
+}
+
+.catalog-search__input::placeholder {
+    color: var(--color-muted);
+    opacity: 0.74;
+}
+
+.catalog-search__input:focus {
+    outline: none;
+}
+
+.catalog-search__submit {
+    flex-shrink: 0;
+    width: 200px;
+    height: 64px;
+}
+
+.catalog-search__tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.catalog-tab {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 64px;
+    padding: 0 28px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-pill);
+    background-color: var(--color-surface);
+    font-family: var(--font-body);
+    font-size: var(--fs-lg);
+    color: var(--color-primary-dark);
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+
+    @media screen and (max-width: 768px) {
+        height: 46px;
+        padding: 0 20px;
+    }
+
+    @media (max-width: 420px) {
+        padding: 0 16px;
+        font-size: 16px;
+    }
+}
+
+.catalog-tab:hover {
+    border-color: var(--color-primary);
+}
+
+.catalog-tab--active {
+    border-color: var(--color-primary);
+    background-color: var(--color-primary);
+    color: var(--color-on-primary);
+}
+
+.catalog-search__submit-icon {
+    display: none;
+    width: 24px;
+    height: 24px;
+}
+
+.catalog-search__submit-icon svg {
+    width: 100%;
+    height: 100%;
+}
+
+.catalog-results {
+    padding-bottom: var(--section-gap);
+}
+
+.catalog-results__section+.catalog-results__section {
+    margin-top: 56px;
+}
+
+.catalog-results__title {
+    margin-bottom: 24px;
+    font-family: var(--font-display);
+    font-weight: var(--fw-bold);
+    font-size: 30px;
+    line-height: var(--lh-tight);
+    color: var(--color-primary-dark);
+}
+
+.catalog-results__model-grid {
+    margin-bottom: 0;
+}
+
+.catalog-results .brands,
+.catalog-results .products {
+    margin-bottom: 0;
+}
+
+.catalog-results .products {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.catalog-results .products__item {
+    min-width: 0;
+}
+
+.catalog-results__empty {
+    margin-top: 24px;
+    padding: 24px 28px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    color: var(--color-muted);
+    background: var(--color-surface);
+}
+
+
+
+@media (max-width: 768px) {
+    .catalog-results {
+        padding-bottom: 80px;
+    }
+
+    .catalog-results .products {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .catalog-results__section+.catalog-results__section {
+        margin-top: 36px;
+    }
+
+    .catalog-results__title {
+        margin-bottom: 16px;
+        font-size: 22px;
+    }
+
+    .catalog-results__empty {
+        padding: 18px;
+    }
+
+    .catalog-search {
+        margin-bottom: 24px;
+        flex-direction: column-reverse;
+        align-items: flex-start;
+
+    }
+
+    .catalog-search__form {
+        height: 46px;
+        padding: 4px 4px 4px 20px;
+        min-width: 0;
+        width: 100%;
+    }
+
+    .catalog-search__input {
+        padding-left: 0;
+    }
+
+    .catalog-search__submit {
+        width: auto;
+        height: auto;
+        padding: 8px;
+        background-color: transparent;
+        color: var(--color-primary-dark);
+    }
+
+    .catalog-search__submit:hover {
+        background-color: transparent;
+    }
+
+    .catalog-search__submit-text {
+        display: none;
+    }
+
+    .catalog-search__submit-icon {
+        display: block;
+    }
+
+
+}

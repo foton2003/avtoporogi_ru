@@ -1,0 +1,148 @@
+{
+    "vehicles": 1000,
+    "parts_per_vehicle": 1,
+    "products": 1000,
+    "variants": 8000,
+    "seconds": 7.147356821,
+    "peak_mb": 117,
+    "queries": {
+        "other": {
+            "count": 12,
+            "ms": 1.4699999999999998
+        },
+        "start.baseline": {
+            "count": 65,
+            "ms": 32.089999999999996
+        },
+        "start.prepare_rows": {
+            "count": 6,
+            "ms": 0.6200000000000001
+        },
+        "full.identities": {
+            "count": 22,
+            "ms": 18.330000000000002
+        },
+        "start.preflight": {
+            "count": 18,
+            "ms": 1.6200000000000008
+        },
+        "full.assortment": {
+            "count": 64,
+            "ms": 66.60000000000002
+        },
+        "full.variants": {
+            "count": 108,
+            "ms": -36638.34000000004
+        },
+        "start.confirmation": {
+            "count": 128,
+            "ms": 57.16000000000002
+        },
+        "start.apply": {
+            "count": 35,
+            "ms": 2.2400000000000007
+        },
+        "start.freshness": {
+            "count": 64,
+            "ms": 24.700000000000003
+        },
+        "start.install": {
+            "count": 33,
+            "ms": 1.860000000000001
+        },
+        "start.snapshot": {
+            "count": 3,
+            "ms": 2.6799999999999997
+        }
+    },
+    "phases": [
+        {
+            "run_id": 1,
+            "stage": "start.baseline",
+            "seconds": 0.0651,
+            "memory_mb": 113,
+            "memory_delta_mb": 0,
+            "peak_mb": 113
+        },
+        {
+            "run_id": 1,
+            "stage": "start.prepare_rows",
+            "seconds": 0.183,
+            "memory_mb": 115,
+            "memory_delta_mb": 0,
+            "peak_mb": 115
+        },
+        {
+            "run_id": 1,
+            "stage": "full.identities",
+            "seconds": 0.3868,
+            "memory_mb": 115,
+            "memory_delta_mb": 0,
+            "peak_mb": 115
+        },
+        {
+            "run_id": 1,
+            "stage": "full.assortment",
+            "seconds": 1.1636,
+            "memory_mb": 115,
+            "memory_delta_mb": 0,
+            "peak_mb": 117
+        },
+        {
+            "run_id": 1,
+            "stage": "full.variants",
+            "seconds": 2.5688,
+            "memory_mb": 115,
+            "memory_delta_mb": 0,
+            "peak_mb": 117
+        },
+        {
+            "run_id": 1,
+            "stage": "start.preflight",
+            "seconds": 4.1326,
+            "memory_mb": 115,
+            "memory_delta_mb": 0,
+            "peak_mb": 117
+        },
+        {
+            "run_id": 1,
+            "stage": "start.confirmation",
+            "seconds": 2.6028,
+            "memory_mb": 115,
+            "memory_delta_mb": 0,
+            "peak_mb": 117
+        },
+        {
+            "run_id": 1,
+            "stage": "start.freshness",
+            "seconds": 0.0528,
+            "memory_mb": 115,
+            "memory_delta_mb": 0,
+            "peak_mb": 117
+        },
+        {
+            "run_id": 1,
+            "stage": "start.install",
+            "seconds": 0.0165,
+            "memory_mb": 115,
+            "memory_delta_mb": 0,
+            "peak_mb": 117
+        },
+        {
+            "run_id": 1,
+            "stage": "start.snapshot",
+            "seconds": 0.0084,
+            "memory_mb": 115,
+            "memory_delta_mb": 0,
+            "peak_mb": 117
+        },
+        {
+            "run_id": 1,
+            "stage": "start.apply",
+            "seconds": 0.116,
+            "memory_mb": 115,
+            "memory_delta_mb": 0,
+            "peak_mb": 117
+        }
+    ]
+}

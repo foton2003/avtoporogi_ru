@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="Tests\Feature\Import\PreviousReleaseRollbackTest" file="tests/Feature/Import/PreviousReleaseRollbackTest.php" tests="1" assertions="17" errors="0" failures="0" skipped="0" time="320.112756">
+    <testcase name="restored payloads and archive guard support actual previous release FULL start and archive" file="tests/Feature/Import/PreviousReleaseRollbackTest.php::restored payloads and archive guard support actual previous release FULL start and archive" class="Tests\Feature\Import\PreviousReleaseRollbackTest" classname="Tests.Feature.Import.PreviousReleaseRollbackTest" assertions="17" time="320.112756"/>
+  </testsuite>
+</testsuites>

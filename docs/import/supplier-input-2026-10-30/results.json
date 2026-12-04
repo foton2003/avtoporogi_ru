@@ -1,0 +1,66 @@
+{
+  "branch": "fix/supplier-csv-yandex-images",
+  "base": "41b8955",
+  "tests": {
+    "sqlite": {
+      "tests": 278,
+      "assertions": 2057,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 2
+    },
+    "sqlite-focused": {
+      "tests": 39,
+      "assertions": 223,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0
+    },
+    "mysql": {
+      "tests": 93,
+      "assertions": 650,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 1
+    },
+    "mysql-focused": {
+      "tests": 19,
+      "assertions": 113,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0
+    },
+    "sqlite-followup": {
+      "tests": 291,
+      "assertions": 2145,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 2
+    },
+    "mysql-followup": {
+      "tests": 106,
+      "assertions": 738,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 1
+    }
+  },
+  "live": {
+    "volvo": "HTTP 500, not downloaded",
+    "acura_base": {
+      "status": 200,
+      "bytes": 955605,
+      "sha256": "677f2099808210a1a4585436beb3448731e1aa75ea33de6472a721680e332590"
+    },
+    "acura_numbered": "CDN HTTP 500 / connection timeout",
+    "report": "live-smoke.json"
+  },
+  "production_changed": false,
+  "schema_changed": false,
+  "supplier_full_executed": false,
+  "followup": {
+    "code_tests": "passed",
+    "live_downloads": "partial; Volvo and numbered Acura files remain unavailable",
+    "publication": "draft PR; not production-ready live validation"
+  }
+}

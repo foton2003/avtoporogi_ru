@@ -1,0 +1,231 @@
+app/Jobs/CatalogImportCsvChunkJob.php:44:            || ! ($run->prepared_rows['csv_only'] ?? false)) {
+app/Jobs/CatalogImportCsvChunkJob.php:49:            if ((string) ($run->prepared_rows['source_sha256'] ?? '') !== app(\App\Services\Catalog\CatalogMatrixPriceHistory::class)->sourceSha256()) {
+app/Jobs/CatalogImportCsvChunkJob.php:53:            $lastId = (int) ($run->prepared_rows['last_product_id'] ?? 0);
+app/Jobs/CatalogImportCsvChunkJob.php:73:                        $progress = $locked->prepared_rows ?? [];
+app/Jobs/CatalogImportCsvChunkJob.php:79:                            'prepared_rows' => $progress,
+app/Jobs/CatalogSafePartialJob.php:33:                $cursor = (int) ($run->prepared_rows['last_item_id'] ?? 0);
+app/Jobs/CatalogSafePartialJob.php:39:                self::dispatch($run->id, $run->prepared_rows['last_item_id'])->onQueue('imports');
+app/Jobs/CatalogImportCsvStartJob.php:79:                    'prepared_rows' => ['csv_only' => true, 'last_product_id' => 0, 'source_sha256' => $installed['source_sha256']],
+app/Jobs/CatalogImportStartJob.php:122:                        $fullPlan = CatalogImportTiming::measure('start.preflight', fn () => app(CatalogSourceContract::class)->validate($absolutePath, $csvPath, $run->configuration_review['vehicle_decisions'] ?? [], $run->import_mode === 'full')['assortment'], ['run_id' => $run->id]);
+app/Jobs/CatalogImportStartJob.php:171:                            $locked->forceFill(['total_rows' => $totalRows, 'detail_columns' => $headers, 'prepared_rows' => $preparedRows,
+app/Jobs/CatalogImportStartJob.php:204:            'configuration_review', 'configuration_confirmed_hash', 'configuration_confirmed_by', 'configuration_confirmed_at', 'chunk_size']), JSON_THROW_ON_ERROR));
+app/Jobs/CatalogImportChunkJob.php:68:        $marker = $run->prepared_rows[CatalogImportCanceledFullRecovery::MARKER] ?? null;
+app/Jobs/CatalogImportChunkJob.php:105:                'cursor' => $run->prepared_rows['last_item_id'] ?? 0])->handle();
+app/Jobs/CatalogImportChunkJob.php:114:        $recovery = $run->prepared_rows[CatalogImportCanceledFullRecovery::MARKER] ?? null;
+app/Jobs/CatalogImportChunkJob.php:130:        if (($run->prepared_rows['format_version'] ?? null) !== 2
+app/Jobs/CatalogImportChunkJob.php:131:            || ($run->prepared_rows['identity_version'] ?? null) !== 1
+app/Jobs/CatalogImportChunkJob.php:132:            || ! is_string($run->prepared_rows['sheet'] ?? null) || $run->prepared_rows['sheet'] === ''
+app/Jobs/CatalogImportChunkJob.php:133:            || isset($run->prepared_rows['catalog_mode']) || ! $run->isSnapshotCatalogImport()) {
+app/Jobs/CatalogImportChunkJob.php:149:                    || ! is_file($run->prepared_rows['path'])
+app/Jobs/CatalogImportChunkJob.php:150:                    || ! hash_equals($recovery['prepared_sha256'], (string) hash_file('sha256', $run->prepared_rows['path']))) {
+app/Jobs/CatalogImportChunkJob.php:162:            $rows = $reader->readPreparedChunk($run->prepared_rows, $offset, $limit);
+app/Jobs/CatalogImportChunkJob.php:163:            if ($recovery !== null && ! hash_equals($recovery['prepared_sha256'], (string) hash_file('sha256', $run->prepared_rows['path']))) {
+tests/Fixtures/Import/CatalogImportIdentityBeforeOptimization.php:88:            $run?->prepared_rows['full_scope']['identity_baseline'] ?? null], JSON_THROW_ON_ERROR);
+tests/Fixtures/Import/CatalogImportIdentityBeforeOptimization.php:271:        $ceiling = $run?->prepared_rows['full_scope']['identity_baseline']['generation_id_ceiling'] ?? null;
+app/Services/Catalog/CatalogConfigurations.php:114:                \Illuminate\Support\Facades\Storage::disk('local')->path($run->stored_path), $run->type, csvPath: $path, vehicleDecisions: $run->configuration_review['vehicle_decisions'] ?? [], archiveMissing: $run->import_mode === 'full');
+app/Services/ImportStatusService.php:159:                    'prepared_rows' => array_replace($run->prepared_rows ?? [], ['paused_from_status' => $run->status->value]),
+app/Services/ImportStatusService.php:174:                && ($run->prepared_rows['paused_from_status'] ?? null) === ImportRunStatus::ProcessingImages->value)) {
+app/Services/ImportStatusService.php:185:                if (($run->prepared_rows['paused_from_status'] ?? null) === ImportRunStatus::ProcessingImages->value
+app/Services/ImportStatusService.php:202:                    if (($run->queued_vehicle_image_keys ?? []) !== [] || $run->logs()->whereNotNull('context->image_task')->exists()) {
+app/Services/Catalog/CatalogImportDatabaseGuards.php:119:        $payload = Schema::hasTable('import_run_payloads') ? 'COALESCE(r.prepared_rows, ip.payload)' : 'r.prepared_rows';
+app/Services/Catalog/CatalogImportDatabaseGuards.php:120:        $join = Schema::hasTable('import_run_payloads') ? " LEFT JOIN import_run_payloads ip ON ip.import_run_id=r.id AND ip.field='prepared_rows'" : '';
+app/Services/Catalog/CatalogConfigurationInstallation.php:88:        $vehicleDecisions ??= $run->configuration_review['vehicle_decisions'] ?? [];
+app/Services/Catalog/CatalogConfigurationInstallation.php:128:        $binding = $run->only(['type', 'import_mode', 'stored_path', 'file_hash', 'configuration_path', 'configuration_hash', 'configuration_review']);
+app/Services/Catalog/CatalogConfigurationInstallation.php:158:                'configuration_review' => $review,
+app/Services/Catalog/CatalogConfigurationInstallation.php:175:        $approved = $run->configuration_review;
+app/Services/Catalog/CatalogConfigurationInstallation.php:208:        $vehicleDecisions ??= $run->configuration_review['vehicle_decisions'] ?? [];
+app/Services/Import/ImportProductFactory.php:301:            $scope = $run->prepared_rows['full_scope'];
+app/Services/Import/ImportProductFactory.php:322:            $prepared = $run->prepared_rows;
+app/Services/Import/ImportProductFactory.php:323:            $run->forceFill(['prepared_rows' => $prepared + ['full_archive_nonce' => $nonce]])->save();
+app/Services/Import/ImportProductFactory.php:333:                $run->forceFill(['prepared_rows' => $prepared])->save();
+app/Services/Import/CatalogImportSnapshot.php:83:            if ($items->count() !== ($run->prepared_rows['expected_products'] ?? 0) || (clone $items)->whereNull('product_id')->exists()) {
+app/Services/Import/CatalogImportSnapshot.php:90:                foreach ($locked->prepared_rows['full_scope']['rows'] as $row) {
+app/Services/Import/CatalogImportSnapshot.php:107:                ->when($run->usesPairedPlan(), fn ($q) => $q->whereNotIn('id', array_keys($locked->prepared_rows['full_scope']['preserve'])))
+app/Services/Import/CatalogImportSnapshot.php:127:        $scope = $run->prepared_rows['full_scope'] ?? null;
+app/Services/Import/CatalogImportIdentity.php:89:        $baseline = $run?->prepared_rows['full_scope']['identity_baseline'] ?? null;
+app/Services/Import/CatalogImportIdentity.php:239:        $expected = $run->prepared_rows['full_scope']['rows'][$row['_row_number'] ?? 0][$partPath] ?? null;
+app/Services/Import/CatalogImportIdentity.php:273:            $ceiling = $run->prepared_rows['full_scope']['identity_baseline']['generation_id_ceiling'] ?? null;
+app/Services/Import/ImportRunPayloads.php:12:    public const FIELDS = ['prepared_rows', 'configuration_review', 'queued_vehicle_image_keys'];
+app/Services/Import/VehicleGenerationImageDispatchGuard.php:27:                $lockedRun->queued_vehicle_image_keys ?? [],
+app/Services/Import/VehicleGenerationImageDispatchGuard.php:38:                'queued_vehicle_image_keys' => $dispatchKeys,
+app/Services/Import/ImportImageTasks.php:68:            if ($kind === 'vehicle' && in_array($id.':'.hash('sha256', $url), $run->queued_vehicle_image_keys ?? [], true)) {
+app/Services/Import/ImportImageTasks.php:74:                $changes['queued_vehicle_image_keys'] = array_values(array_unique([...($run->queued_vehicle_image_keys ?? []), $id.':'.hash('sha256', $url)]));
+app/Services/Import/ImportImageTasks.php:219:        $keys = $run->queued_vehicle_image_keys ?? [];
+app/Services/Import/PreparesStructuralArchive.php:57:        $scope = $run?->prepared_rows['full_scope'] ?? [];
+app/Services/Import/ImportImageRecovery.php:34:        foreach ($run->queued_vehicle_image_keys ?? [] as $key) {
+app/Services/Import/ImportRowProcessor.php:88:        if ($run->usesPairedPlan() && isset($run->prepared_rows['full_scope'])) {
+app/Services/Import/ImportRowProcessor.php:89:            $allowed = $run->prepared_rows['full_scope']['rows'][$rowNumber] ?? [];
+app/Services/Import/CatalogImportVehiclePruner.php:21:        if ($run->import_mode !== 'full' || ($run->prepared_rows['full_scope']['absence_unscoped'] ?? true)) {
+app/Services/Import/CatalogImportVehiclePruner.php:26:            ...array_keys($run->prepared_rows['full_scope']['preserve'] ?? []),
+app/Services/Import/CatalogImportVehiclePruner.php:33:            ->whereNotIn('id', $run->prepared_rows['full_scope']['blocked_vehicle_ids'] ?? [])
+app/Services/Catalog/CatalogPublicationPolicy.php:35:        $scope = ImportRun::findOrFail($runId)->prepared_rows['full_scope'] ?? null;
+app/Services/Import/CatalogImportCanceledFullRecovery.php:55:            $marker = $run->prepared_rows[self::MARKER] ?? null;
+app/Services/Import/CatalogImportCanceledFullRecovery.php:98:            $alreadyStarted = ($run->prepared_rows[self::MARKER]['request_id'] ?? null) === $requestId;
+app/Services/Import/CatalogImportCanceledFullRecovery.php:100:            if ($alreadyStarted && $run->logs()->where('context->full_recovery->token', $run->prepared_rows[self::MARKER]['token'])
+app/Services/Import/CatalogImportCanceledFullRecovery.php:117:            $context['full_recovery_request']['state'] = ($current?->prepared_rows[self::MARKER]['request_id'] ?? null) === $requestId ? 'working' : 'rejected';
+app/Services/Import/CatalogImportCanceledFullRecovery.php:159:                $marker = $run->prepared_rows[self::MARKER] ?? null;
+app/Services/Import/CatalogImportCanceledFullRecovery.php:176:                $prepared = $run->prepared_rows;
+app/Services/Import/CatalogImportCanceledFullRecovery.php:180:                $run->forceFill(['prepared_rows' => $prepared, 'status' => ImportRunStatus::RunningRows,
+app/Services/Import/CatalogImportCanceledFullRecovery.php:205:                $this->require($journal !== null && ($run->prepared_rows[self::MARKER]['token'] ?? null) === $token,
+app/Services/Import/CatalogImportCanceledFullRecovery.php:213:                $this->require(hash_equals($run->prepared_rows[self::MARKER]['prepared_sha256'], $preparedHash)
+app/Services/Import/CatalogImportCanceledFullRecovery.php:214:                    && hash_equals($run->prepared_rows[self::MARKER]['metadata_sha256'], self::metadataHash($run)), 'Подготовленный план изменился после проверки.');
+app/Services/Import/CatalogImportCanceledFullRecovery.php:215:                $marker = $run->prepared_rows[self::MARKER];
+app/Services/Import/CatalogImportCanceledFullRecovery.php:238:            && ! isset($run->prepared_rows['full_archive_nonce']), 'Есть ошибки строк или признаки начавшейся финализации.');
+app/Services/Import/CatalogImportCanceledFullRecovery.php:242:        $requestId ??= $run->prepared_rows[self::MARKER]['request_id'] ?? null;
+app/Services/Import/CatalogImportCanceledFullRecovery.php:263:            $marker = $run->prepared_rows[self::MARKER] ?? [];
+app/Services/Import/CatalogImportCanceledFullRecovery.php:267:        $canceledAt = $pending ? $run->prepared_rows[self::MARKER]['canceled_at'] ?? null : $run->finished_at;
+app/Services/Import/CatalogImportCanceledFullRecovery.php:319:        $review = $run->configuration_review;
+app/Services/Import/CatalogImportCanceledFullRecovery.php:320:        $scope = $run->prepared_rows['full_scope'];
+app/Services/Import/CatalogImportCanceledFullRecovery.php:350:        $prepared = $run->prepared_rows;
+app/Services/Import/CatalogImportCanceledFullRecovery.php:389:        $expectedHeaders = array_filter($headers, fn ($header) => ! in_array(app(ImportPartTypeResolver::class)->structuralPath($header), $run->configuration_review['excluded_types'] ?? [], true));
+app/Services/Import/CatalogImportCanceledFullRecovery.php:406:        $scope = $run->prepared_rows['full_scope'];
+app/Services/Import/CatalogImportCanceledFullRecovery.php:414:        $this->require($items->count() === ($run->prepared_rows['expected_products'] ?? null), 'Снимок ожидаемых товаров неполон.');
+app/Services/Import/CatalogImportCanceledFullRecovery.php:475:        $scope = $run->prepared_rows['full_scope'];
+app/Services/Import/CatalogImportCanceledFullRecovery.php:525:        $prepared = array_intersect_key($run->prepared_rows ?? [], array_flip(['path', 'offsets', 'sheet', 'snapshot_version',
+app/Services/Import/CatalogImportCanceledFullRecovery.php:531:            $run->initialized_at?->toISOString(), $run->configuration_review['confirmation'] ?? null,
+app/Services/Import/CatalogImportCanceledFullRecovery.php:532:            $run->prepared_rows['full_scope']['seal'] ?? null]), JSON_THROW_ON_ERROR));
+app/Services/Import/CatalogImportApprovedIdentities.php:40:        $sealed = $run?->prepared_rows['full_scope']['identity_baseline']['approved_vw_active'] ?? null;
+app/Services/Import/CatalogSafePartialImport.php:31:        $vehicleDecisions ??= $run->configuration_review['vehicle_decisions'] ?? [];
+app/Services/Import/CatalogSafePartialImport.php:90:            $locked->forceFill(['configuration_review' => $review, 'configuration_confirmed_hash' => $plan['files']['csv'],
+app/Services/Import/CatalogSafePartialImport.php:99:        $stored = $run->configuration_review;
+app/Services/Import/CatalogSafePartialImport.php:131:            $review = $locked->configuration_review;
+app/Services/Import/CatalogSafePartialImport.php:142:                'prepared_rows' => ['safe_partial_installing' => true], 'heartbeat_at' => now()])->save();
+app/Services/Import/CatalogSafePartialImport.php:151:                'prepared_rows' => ['safe_partial' => true, 'last_item_id' => 0,
+app/Services/Import/CatalogSafePartialImport.php:169:            $progress = $locked->prepared_rows;
+app/Services/Import/CatalogSafePartialImport.php:197:                'current_row' => $locked->current_row + $records->count(), 'prepared_rows' => $progress, 'heartbeat_at' => now(),
+app/Services/Import/CatalogSafePartialImport.php:225:        if (CatalogImportContext::owner() !== $run->id || ! ($run->prepared_rows['safe_partial_installing'] ?? false)
+app/Services/Import/CatalogSafePartialImport.php:293:        $r = $run->configuration_review;
+app/Services/Import/CatalogSafePartialImport.php:319:        if (! hash_equals($run->prepared_rows['matrix_version'] ?? '', app(CatalogImportProtections::class)->matrixFingerprint(lock: true))) {
+app/Services/Import/CatalogImportStartState.php:23:            if (! $this->uninitialized($run) || ($run->prepared_rows['startup']['until'] ?? 0) > now()->timestamp) {
+app/Services/Import/CatalogImportStartState.php:28:                ->get()->contains(fn ($candidate) => $candidate->initialized_at !== null || ($candidate->prepared_rows['startup']['until'] ?? 0) > now()->timestamp);
+app/Services/Import/CatalogImportStartState.php:33:            $run->forceFill(['prepared_rows' => array_replace($run->prepared_rows ?? [], ['startup' => [
+app/Services/Import/CatalogImportStartState.php:44:        $lease = $run->prepared_rows['startup'] ?? [];
+app/Services/Import/CatalogImportStartState.php:60:                && ($run->prepared_rows['startup']['token'] ?? null) === $job->ownershipToken()
+app/Services/Import/CatalogImportStartState.php:61:                && ($run->prepared_rows['startup']['attempt'] ?? null) === ($job->job?->attempts() ?? 0)) {
+app/Services/Import/CatalogImportStartState.php:62:                $prepared = $run->prepared_rows;
+app/Services/Import/CatalogImportStartState.php:64:                $run->forceFill(['prepared_rows' => $prepared])->save();
+app/Services/Import/CatalogImportStartState.php:71:            $lease = $run->prepared_rows['startup'] ?? [];
+app/Services/Import/CatalogImportStartState.php:97:            if (($run->prepared_rows['startup']['until'] ?? 0) > now()->timestamp || $activity + $grace > now()->timestamp) {
+app/Services/ImportRunReportExporter.php:67:        yield ['Лист Excel', $run->prepared_rows['sheet'] ?? ''];
+app/Services/ImportRunReportExporter.php:69:        yield ['Пропущено неполных строк', count($run->prepared_rows['skipped_rows'] ?? [])];
+app/Services/ImportRunReportExporter.php:70:        foreach ($run->prepared_rows['skipped_rows'] ?? [] as $skipped) {
+app/Filament/Pages/CatalogImportPage.php:673:                'safe_partial' => CatalogSafePartialJob::dispatch($run->id, $run->prepared_rows['last_item_id'] ?? null)->onQueue('imports'),
+app/Filament/Pages/CatalogImportPage.php:680:                    : CatalogImportChunkJob::dispatch($run->getKey(), CatalogImportChunkJob::continuationCursor($run), $run->prepared_rows[CatalogImportCanceledFullRecovery::MARKER]['token'] ?? null)->onQueue('imports')),
+app/Filament/Pages/CatalogImportPage.php:782:        $columns = array_diff((new ImportRun)->getFillable(), ['detail_columns', 'prepared_rows', 'queued_vehicle_image_keys']);
+database/migrations/2026_08_13_000200_add_vehicle_image_dispatch_state_to_import_runs_table.php:12:            $table->json('queued_vehicle_image_keys')->nullable()->after('queued_images');
+database/migrations/2026_08_13_000200_add_vehicle_image_dispatch_state_to_import_runs_table.php:19:            $table->dropColumn('queued_vehicle_image_keys');
+tests/Feature/Import/CatalogImportCanceledFullRecoveryTest.php:164:    $rows = app(SpreadsheetReader::class)->readPreparedChunk($run->prepared_rows, 0, $inflight ? 2 : 1);
+tests/Feature/Import/CatalogImportCanceledFullRecoveryTest.php:246:        $p = $run->prepared_rows;
+tests/Feature/Import/CatalogImportCanceledFullRecoveryTest.php:248:        $run->update(['prepared_rows' => $p]);
+tests/Feature/Import/CatalogImportCanceledFullRecoveryTest.php:251:        file_put_contents($run->prepared_rows['path'], "{}\n");
+tests/Feature/Import/CatalogImportCanceledFullRecoveryTest.php:304:        $prepared = $run->prepared_rows;
+tests/Feature/Import/CatalogImportCanceledFullRecoveryTest.php:306:        $run->update(['prepared_rows' => $prepared]);
+tests/Feature/Import/CatalogImportCanceledFullRecoveryTest.php:309:        $review = $run->configuration_review;
+tests/Feature/Import/CatalogImportCanceledFullRecoveryTest.php:311:        $run->forceFill(['configuration_review' => $review])->save();
+tests/Feature/Import/CatalogImportCanceledFullRecoveryTest.php:479:    $prepared = $run->prepared_rows;
+tests/Feature/Import/CatalogImportCanceledFullRecoveryTest.php:481:    $run->update(['prepared_rows' => $prepared]);
+tests/Feature/Import/CatalogImportCanceledFullRecoveryTest.php:493:            expect($run->prepared_rows['format_version'])->toBe(2);
+tests/Feature/Import/CatalogImportCanceledFullRecoveryTest.php:546:    expect($run->fresh()->current_row)->toBe(3)->and($run->fresh()->prepared_rows)->not->toHaveKey(CatalogImportCanceledFullRecovery::MARKER);
+tests/Feature/Import/CatalogImportCanceledFullRecoveryTest.php:557:        file_put_contents($run->prepared_rows['path'], "{}\n");
+tests/Feature/Import/CatalogImportCanceledFullRecoveryTest.php:572:    $row = app(SpreadsheetReader::class)->readPreparedChunk($run->prepared_rows, 0, 1)[0];
+tests/Feature/Import/CatalogImportCanceledFullRecoveryTest.php:664:    $scopeRows = $run->prepared_rows['full_scope']['rows'];
+tests/Feature/Import/CatalogSafePartialImportTest.php:192:    while ($service->batch($run, $run->fresh()->prepared_rows['last_item_id'])) {
+tests/Feature/Import/CatalogSafePartialImportTest.php:218:    while ($service->batch($run, $run->fresh()->prepared_rows['last_item_id'])) {
+tests/Feature/Import/CatalogSafePartialImportTest.php:271:    expect($run->fresh()->prepared_rows['last_item_id'])->toBe(0)
+tests/Feature/Import/CatalogSafePartialImportTest.php:281:    while ($service->batch($run, $run->fresh()->prepared_rows['last_item_id'])) {
+tests/Feature/Import/CatalogSafePartialImportTest.php:292:    while ($service->batch($run, $run->fresh()->prepared_rows['last_item_id'])) {
+tests/Feature/Import/CatalogSafePartialImportTest.php:372:    while ($service->batch($run, $run->fresh()->prepared_rows['last_item_id'])) {
+tests/Feature/Import/CatalogImportIdentityPerformanceTest.php:60:        'prepared_rows' => ['full_scope' => ['identity_baseline' => $baseline]]]);
+tests/Feature/Import/CatalogImportIdentityPerformanceTest.php:120:    $run = ImportRun::factory()->create(['prepared_rows' => ['snapshot_version' => 1, 'full_scope' => ['identity_baseline' => ['generation_id_ceiling' => 10]]]]);
+tests/Feature/Import/CatalogImportIdentityPerformanceTest.php:121:    $other = ImportRun::factory()->create(['prepared_rows' => ['full_scope' => ['identity_baseline' => ['generation_id_ceiling' => 20]]]]);
+tests/Feature/Import/CatalogImportIdentityPerformanceTest.php:129:        expect($run->prepared_rows['snapshot_version'])->toBe(1);
+tests/Feature/Import/CatalogImportIdentityPerformanceTest.php:133:    expect($copy->prepared_rows['snapshot_version'])->toBe(1);
+tests/Feature/Import/CatalogImportIdentityPerformanceTest.php:134:    $data = $run->prepared_rows;
+tests/Feature/Import/CatalogImportIdentityPerformanceTest.php:136:    $run->prepared_rows = $data;
+tests/Feature/Import/CatalogImportIdentityPerformanceTest.php:137:    expect($run->prepared_rows['snapshot_version'])->toBe(2)->and($other->prepared_rows['full_scope']['identity_baseline']['generation_id_ceiling'])->toBe(20);
+tests/Feature/Import/CatalogImportIdentityPerformanceTest.php:138:    $detached = $run->prepared_rows;
+tests/Feature/Import/CatalogImportIdentityPerformanceTest.php:140:    expect($run->prepared_rows['snapshot_version'])->toBe(2);
+tests/Feature/Import/CatalogImportIdentityPerformanceTest.php:143:    expect($run->fresh()->prepared_rows)->toEqualCanonicalizing($run->prepared_rows)->and($run->isDirty('prepared_rows'))->toBeFalse();
+tests/Feature/Import/CatalogImportIdentityPerformanceTest.php:144:    expect($copy->prepared_rows['snapshot_version'])->toBe(1);
+tests/Feature/Import/CatalogImportIdentityPerformanceTest.php:146:    expect($copy->prepared_rows['snapshot_version'])->toBe(2);
+tests/Feature/Import/CatalogImportIdentityPerformanceTest.php:147:    DB::table('import_runs')->where('id', $run->id)->update(['prepared_rows' => json_encode(['snapshot_version' => 3])]);
+tests/Feature/Import/CatalogImportIdentityPerformanceTest.php:149:    expect($run->prepared_rows)->toBe(['snapshot_version' => 3]);
+tests/Feature/Import/CatalogImportIdentityPerformanceTest.php:151:    $raw['prepared_rows'] = json_encode(['snapshot_version' => 4]);
+tests/Feature/Import/CatalogImportIdentityPerformanceTest.php:153:    expect($run->prepared_rows)->toBe(['snapshot_version' => 4]);
+tests/Feature/Import/CatalogImportIdentityPerformanceTest.php:154:    $run->setAttribute('prepared_rows->snapshot_version', 5);
+tests/Feature/Import/CatalogImportIdentityPerformanceTest.php:155:    expect($run->prepared_rows)->toBe(['snapshot_version' => 5]);
+tests/Feature/Import/CatalogImportIdentityPerformanceTest.php:156:    $run->prepared_rows = null;
+tests/Feature/Import/CatalogImportIdentityPerformanceTest.php:157:    expect($run->prepared_rows)->toBeNull()->and($run->toArray()['prepared_rows'])->toBeNull();
+tests/Feature/Import/CatalogImportIdentityPerformanceTest.php:188:    $run->prepared_rows = ['full_scope' => ['identity_baseline' => ['generation_id_ceiling' => 1001]]];
+tests/Feature/Import/CatalogImportIdentityPerformanceTest.php:190:    $run->prepared_rows = ['full_scope' => ['identity_baseline' => ['generation_id_ceiling' => 991]]];
+tests/Feature/Import/CatalogImportIdentityPerformanceTest.php:198:        $run->prepared_rows = ['full_scope' => ['identity_baseline' => ['generation_id_ceiling' => $ceiling]]];
+tests/Feature/Import/CatalogImportIdentityPerformanceTest.php:201:    $run->prepared_rows = ['full_scope' => ['identity_baseline' => ['generation_id_ceiling' => 991]]];
+tests/Feature/Import/CatalogImportIdentityPerformanceTest.php:217:    $attributes['prepared_rows'] = $raw;
+tests/Feature/Import/CatalogImportIdentityPerformanceTest.php:230:            $ceiling = $run->prepared_rows['full_scope']['identity_baseline']['generation_id_ceiling'];
+tests/Feature/Import/CatalogImportIdentityPerformanceTest.php:303:    $run->prepared_rows = ['full_scope' => ['identity_baseline' => ['approved_vw_active' => true]]];
+tests/Feature/Import/CatalogUniversalFullImportTest.php:607:        ->and($run->configuration_review['vehicle_decisions'])->toEqual($decisions);
+tests/Feature/Import/CatalogUniversalFullImportTest.php:669:    expect($run->archived_products)->toBe(0)->and($run->prepared_rows['full_scope']['archives'])->toBe([])
+tests/Feature/Import/CatalogFullAssortmentTest.php:286:    $prepared = $run->prepared_rows;
+tests/Feature/Import/CatalogFullAssortmentTest.php:287:    $run->forceFill(['prepared_rows' => $prepared + ['full_archive_nonce' => 'test-nonce']])->save();
+tests/Feature/Import/CatalogImportStartSafetyTest.php:191:        ->and($f['run']->fresh()->initialized_at)->toBeNull()->and($f['run']->fresh()->prepared_rows['startup']['until'])->toBe(0);
+tests/Feature/Import/CatalogImportRowProcessorTest.php:901:        ->and($firstRun->fresh()->queued_vehicle_image_keys)->toHaveCount(1);
+tests/Feature/Import/CatalogImportRowProcessorTest.php:907:        ->and($firstRun->fresh()->queued_vehicle_image_keys)->toHaveCount(2);
+tests/Feature/Import/CatalogImportRowProcessorTest.php:914:        ->and($secondRun->fresh()->queued_vehicle_image_keys)->toHaveCount(1);
+tests/Feature/Import/CatalogDetailImagesTest.php:94:        while ($safe->batch($run, (int) ($run->fresh()->prepared_rows['last_item_id'] ?? 0))) {
+tests/Feature/Import/CatalogStructuralArchiveTest.php:79:    $run->forceFill(['prepared_rows' => ['full_scope' => ['excel_sha256' => $sha,
+tests/Feature/Import/CatalogStructuralArchiveTest.php:237:    $prepared = $run->prepared_rows;
+tests/Feature/Import/CatalogStructuralArchiveTest.php:239:    $run->forceFill(['prepared_rows' => $prepared])->save();
+tests/Feature/Import/CatalogImportConfirmationTest.php:163:        ->and($approved->configuration_review)->toBe($review);
+tests/Feature/Import/CatalogImportConfirmationTest.php:182:    $other->forceFill($first->only(['configuration_review', 'configuration_confirmed_hash', 'configuration_confirmed_by', 'configuration_confirmed_at']))->save();
+tests/Feature/Import/ImportRunWriteAmplificationTest.php:36:    $run = ImportRun::factory()->create(['prepared_rows' => $prepared]);
+tests/Feature/Import/ImportRunWriteAmplificationTest.php:37:    $run->forceFill(['configuration_review' => $review])->save();
+tests/Feature/Import/ImportRunWriteAmplificationTest.php:47:    expect(DB::table('import_runs')->where('id', $run->id)->first()->prepared_rows)->toBeNull()
+tests/Feature/Import/ImportRunWriteAmplificationTest.php:48:        ->and(DB::table('import_runs')->where('id', $run->id)->first()->configuration_review)->toBeNull()
+tests/Feature/Import/ImportRunWriteAmplificationTest.php:49:        ->and($run->fresh()->prepared_rows)->toBe($prepared)->and($run->fresh()->configuration_review)->toBe($review)
+tests/Feature/Import/ImportRunWriteAmplificationTest.php:59:    DB::table('import_runs')->where('id', $run->id)->update(['prepared_rows' => $prepared, 'configuration_review' => $review]);
+tests/Feature/Import/ImportRunWriteAmplificationTest.php:60:    expect($run->fresh()->prepared_rows)->toEqualCanonicalizing(json_decode($prepared, true));
+tests/Feature/Import/ImportRunWriteAmplificationTest.php:62:    expect(DB::table('import_runs')->where('id', $run->id)->value('prepared_rows'))->not->toBeNull();
+tests/Feature/Import/ImportRunWriteAmplificationTest.php:66:    expect($run->fresh()->prepared_rows)->toEqualCanonicalizing(json_decode($prepared, true))
+tests/Feature/Import/ImportRunWriteAmplificationTest.php:67:        ->and($run->fresh()->configuration_review)->toEqualCanonicalizing(json_decode($review, true))
+tests/Feature/Import/ImportRunWriteAmplificationTest.php:71:    expect(DB::table('import_runs')->where('id', $run->id)->value('prepared_rows'))->not->toBeNull();
+tests/Feature/Import/ImportRunWriteAmplificationTest.php:76:    $run = ImportRun::factory()->create(['prepared_rows' => ['snapshot_version' => 1]]);
+tests/Feature/Import/ImportRunWriteAmplificationTest.php:78:    expect(fn () => $run->fresh()->prepared_rows)->toThrow(RuntimeException::class, 'целостность');
+tests/Feature/Import/ImportRunWriteAmplificationTest.php:275:    $run = ImportRun::factory()->create(['prepared_rows' => ['snapshot_version' => 1, 'keep' => [1, 2]]]);
+tests/Feature/Import/ImportRunWriteAmplificationTest.php:276:    $run->setAttribute('prepared_rows->snapshot_version', 2);
+tests/Feature/Import/ImportRunWriteAmplificationTest.php:278:    expect($run->fresh()->prepared_rows)->toBe(['snapshot_version' => 2, 'keep' => [1, 2]]);
+tests/Feature/Import/ImportRunWriteAmplificationTest.php:279:    $run->prepared_rows = null;
+tests/Feature/Import/ImportRunWriteAmplificationTest.php:280:    expect($run->prepared_rows)->toBeNull();
+tests/Feature/Import/ImportRunWriteAmplificationTest.php:282:    expect($run->fresh()->prepared_rows)->toBeNull()
+tests/Feature/Import/ImportRunWriteAmplificationTest.php:287:    $run = ImportRun::factory()->create(['prepared_rows' => ['snapshot_version' => 1]]);
+tests/Feature/Import/ImportRunWriteAmplificationTest.php:291:    expect(DB::table('import_runs')->where('id', $run->id)->value('prepared_rows'))->not->toBeNull();
+tests/Feature/Import/ImportRunWriteAmplificationTest.php:294:    expect($run->fresh()->prepared_rows)->toBe(['snapshot_version' => 1]);
+tests/Feature/Import/ImportRunWriteAmplificationTest.php:310:    DB::table('import_runs')->where('id', $run->id)->update(['prepared_rows' => '"not a plan"']);
+tests/Feature/Import/ImportRunWriteAmplificationTest.php:312:    expect(DB::table('import_runs')->where('id', $run->id)->value('prepared_rows'))->toBe('"not a plan"')
+tests/Feature/Import/ImportRunWriteAmplificationTest.php:317:    $run = ImportRun::factory()->create(['prepared_rows' => ['snapshot_version' => 1]]);
+tests/Feature/Import/ImportRunWriteAmplificationTest.php:319:    DB::table('import_runs')->where('id', $run->id)->update(['prepared_rows' => '{"snapshot_version":2}']);
+tests/Feature/Import/ImportRunWriteAmplificationTest.php:325:    expect($summary->prepared_rows)->toBeNull()->and($reads)->toBe(0);
+tests/Feature/Import/ImportRunWriteAmplificationTest.php:326:    expect($run->fresh()->prepared_rows)->toBe(['snapshot_version' => 2]);
+tests/Feature/Import/ImportRunWriteAmplificationTest.php:351:    $run = ImportRun::factory()->create(['prepared_rows' => ['snapshot_version' => 1]]);
+tests/Feature/Import/ImportRunWriteAmplificationTest.php:361:        expect(fn () => $other->exec('INSERT INTO import_run_payloads (import_run_id,field,payload,sha256) VALUES ('.$run->id.",'configuration_review','{}',SHA2('{}',256))"))
+tests/Feature/Import/ImportRunWriteAmplificationTest.php:366:    expect($run->fresh()->prepared_rows)->toBe(['snapshot_version' => 1]);
+tests/Feature/Import/CatalogImportAsyncPreviewTest.php:122:    expect($page->instance()->activeRun()->getAttributes())->not->toHaveKeys(['configuration_review', 'prepared_rows', 'detail_columns']);
+tests/Feature/Import/ImportImageLifecycleTest.php:90:    $run->update(['queued_vehicle_image_keys' => [$key], 'queued_images' => 1]);
+tests/Feature/Import/CatalogImportNewFormatTest.php:505:    $row = app(SpreadsheetReader::class)->readPreparedChunk($run->prepared_rows, 0, 1)[0];
+tests/Feature/Import/CatalogImportNewFormatTest.php:536:    expect($absent->prepared_rows['expected_products'])->toBe($photoUrls === [] ? 1 : 2)
+tests/Feature/Import/ProductionImportImageCompletionTest.php:40:        'queued_vehicle_image_keys' => $keys, 'stored_path' => 'missing.xlsx', 'heartbeat_at' => null]);
+tests/Feature/Import/ProductionImportImageCompletionTest.php:103:            'context' => ['image_task_key' => 'vehicle:'.$this->run->queued_vehicle_image_keys[0].':initial',
+tests/Feature/Import/ProductionImportImageCompletionTest.php:104:                'image_task' => ['key' => 'vehicle:'.$this->run->queued_vehicle_image_keys[0].':initial', 'kind' => 'vehicle', 'entity_id' => 1,
+app/Models/ImportRun.php:38:        'prepared_rows',
+app/Models/ImportRun.php:54:        'queued_vehicle_image_keys',
+app/Models/ImportRun.php:136:            'configuration_review' => 'array',
+app/Models/ImportRun.php:140:            'prepared_rows' => 'array',
+app/Models/ImportRun.php:155:            'queued_vehicle_image_keys' => 'array',
+app/Models/ImportRun.php:169:        return $this->payloadAttribute('prepared_rows');
+app/Models/ImportRun.php:174:        return $this->payloadAttribute('configuration_review');
+app/Models/ImportRun.php:179:        return $this->payloadAttribute('queued_vehicle_image_keys');
+app/Models/ImportRun.php:203:        return ($this->prepared_rows['snapshot_version'] ?? null) === 1;
+database/migrations/2026_10_19_000100_add_configuration_confirmation_to_import_runs.php:12:            $table->json('configuration_review')->nullable();
+database/migrations/2026_10_19_000100_add_configuration_confirmation_to_import_runs.php:23:            $table->dropColumn(['configuration_review', 'configuration_confirmed_hash', 'configuration_confirmed_at']);
+database/migrations/2026_10_08_130000_add_catalog_import_snapshot_fields.php:12:            $table->json('prepared_rows')->nullable();
+database/migrations/2026_10_08_130000_add_catalog_import_snapshot_fields.php:24:        Schema::table('import_runs', fn (Blueprint $table) => $table->dropColumn('prepared_rows'));
+tests/Feature/Search/CatalogSearchPublicationTest.php:92:            'total_rows' => 2, 'prepared_rows' => $prepared])->save();

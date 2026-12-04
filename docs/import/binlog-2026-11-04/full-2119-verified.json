@@ -1,0 +1,10 @@
+{
+    "rows": 2119,
+    "errors": 839,
+    "warnings": 1691,
+    "driver": "sqlite",
+    "binlog_delta_bytes": null,
+    "sql_count": 73271,
+    "seconds": 43.745184358,
+    "peak_bytes": 177209344
+}

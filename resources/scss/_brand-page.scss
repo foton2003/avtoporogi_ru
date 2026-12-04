@@ -1,0 +1,182 @@
+.brand-page {
+    padding-bottom: var(--section-gap);
+}
+
+.brand-page__body {
+    display: flex;
+    flex-direction: column;
+}
+
+// The shared breadcrumbs component adds its own vertical margins; the design
+// measures 52px from the crumbs straight to the heading, so only the top gap
+// below the header is kept here.
+.brand-page__crumbs .breadcrumbs {
+    margin-top: 24px;
+    margin-bottom: 0;
+
+    @media (max-width: 768px) {
+        margin-top: 16px;
+    }
+}
+
+.brand-page__title {
+    order: 1;
+    margin-top: 52px;
+    font-family: var(--font-display);
+    font-weight: var(--fw-semibold);
+    font-size: var(--fs-3xl);
+    line-height: var(--lh-snug);
+    text-transform: uppercase;
+    color: var(--color-primary-dark);
+}
+
+.brand-page__search {
+    order: 2;
+    position: relative;
+    display: flex;
+    align-items: center;
+    height: 64px;
+    margin-top: 36px;
+    border-radius: 79px;
+    background-color: var(--color-surface);
+}
+
+.brand-page__search-input {
+    flex: 1 1 auto;
+    height: 100%;
+    padding: 0 270px 0 45px;
+    border: none;
+    background: none;
+    font-family: 'Gilroy', system-ui, sans-serif;
+    font-size: var(--fs-base);
+    line-height: 1.2;
+    color: var(--color-text);
+}
+
+.brand-page__search-input::placeholder {
+    color: var(--color-muted);
+    opacity: 0.74;
+}
+
+.brand-page__search-input:focus {
+    outline: none;
+}
+
+.brand-page__search-submit {
+    position: absolute;
+    right: 0;
+    top: 1px;
+    width: 253px;
+    height: 63px;
+    border-radius: 60px;
+    font-family: 'Gilroy', system-ui, sans-serif;
+    font-size: var(--fs-lg);
+}
+
+.brand-page__search-icon {
+    display: none;
+}
+
+.brand-page__subtitle {
+    order: 3;
+    margin-top: 52px;
+    font-family: var(--font-display);
+    font-weight: var(--fw-bold);
+    font-size: 32px;
+    line-height: var(--lh-snug);
+    color: var(--color-primary-dark);
+}
+
+.brand-page__filters {
+    display: none;
+    order: 4;
+}
+
+.brand-page__grid {
+    order: 5;
+    margin-top: 36px;
+}
+
+@media (max-width: 768px) {
+    .brand-page {}
+
+    .brand-page__title {
+        display: none;
+    }
+
+    .brand-page__subtitle {
+        order: 1;
+        margin-top: 22px;
+        font-size: 22px;
+        letter-spacing: 0.22px;
+        text-align: center;
+        text-transform: uppercase;
+    }
+
+    .brand-page__filters {
+        order: 2;
+        display: flex;
+        gap: 8px;
+        margin-top: 11px;
+    }
+
+    .brand-page__filter {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        height: 33px;
+        padding: 0 13px;
+        border: 2px solid rgba(229, 231, 235, 0.9);
+        border-radius: var(--radius-pill);
+        background-color: var(--color-surface);
+        font-family: 'Gilroy', system-ui, sans-serif;
+        font-size: 10px;
+        color: var(--color-text);
+    }
+
+    .brand-page__filter--active {
+        border-color: var(--color-primary-dark);
+        box-shadow: -1px 0 2.7px rgba(23, 80, 183, 0.66);
+    }
+
+    // Same pill as the catalog search on mobile (.catalog-search__form).
+    .brand-page__search {
+        order: 3;
+        height: 46px;
+        margin-top: 10px;
+        padding: 4px 4px 4px 20px;
+        box-shadow: none;
+    }
+
+    .brand-page__search-input {
+        padding: 0;
+        font-family: var(--font-body);
+        font-size: var(--fs-base);
+        color: var(--color-ink);
+    }
+
+    .brand-page__search-submit {
+        display: none;
+    }
+
+    .brand-page__search-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: static;
+        transform: none;
+        padding: 8px;
+        background-color: transparent;
+        color: var(--color-primary-dark);
+    }
+
+    .brand-page__search-icon svg {
+        width: 24px;
+        height: 24px;
+    }
+
+    .brand-page__grid {
+        order: 4;
+        margin-top: 21px;
+    }
+}

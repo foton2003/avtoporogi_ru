@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="Tests\Feature\Import\CatalogImportStartSafetyTest" file="tests/Feature/Import/CatalogImportStartSafetyTest.php" tests="1" assertions="8" errors="0" failures="0" skipped="0" time="55.547471">
+    <testcase name="a failed delivery before claiming cannot strand an uninitialized run" file="tests/Feature/Import/CatalogImportStartSafetyTest.php::a failed delivery before claiming cannot strand an uninitialized run" class="Tests\Feature\Import\CatalogImportStartSafetyTest" classname="Tests.Feature.Import.CatalogImportStartSafetyTest" assertions="8" time="55.547471"/>
+  </testsuite>
+</testsuites>

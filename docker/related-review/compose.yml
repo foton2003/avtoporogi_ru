@@ -1,0 +1,113 @@
+# Use only: docker compose -p dvashop-pr14-review -f docker/related-review/compose.yml ...
+# No env_file, external networks, production services or Docker data volumes.
+services:
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_ALLOW_EMPTY_PASSWORD: "1"
+      MYSQL_ROOT_HOST: "%"
+      MYSQL_DATABASE: dvashop_related_test
+    tmpfs:
+      - /var/lib/mysql:rw,nosuid,size=1073741824
+    networks:
+      review:
+        aliases: [dvashop_related_mysql]
+    healthcheck:
+      test: [CMD, mysqladmin, ping, -h127.0.0.1, --silent]
+      interval: 2s
+      timeout: 2s
+      retries: 60
+
+  preview:
+    image: dvashop-php:local
+    working_dir: /var/www/html
+    read_only: true
+    environment: &environment
+      APP_ENV: testing
+      APP_KEY: "base64:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
+      APP_URL: http://127.0.0.1:8094
+      APP_DEBUG: "false"
+      APP_MAINTENANCE_DRIVER: file
+      DB_CONNECTION: mysql
+      DB_HOST: dvashop_related_mysql
+      DB_PORT: "3306"
+      DB_USERNAME: root
+      DB_PASSWORD: ""
+      DB_DATABASE: dvashop_related_preview
+      DB_URL: ""
+      CACHE_STORE: array
+      SESSION_DRIVER: array
+      QUEUE_CONNECTION: sync
+      MAIL_MAILER: array
+      BROADCAST_CONNECTION: "null"
+      SCOUT_DRIVER: "null"
+      SCOUT_QUEUE: "false"
+      CATALOG_SEARCH_DRIVER: database
+      SHOP_ORDERS_BITRIX_ENABLED: "false"
+      SHOP_INQUIRIES_BITRIX_ENABLED: "false"
+      BITRIX_WEBHOOK_URL: ""
+      YANDEX_FEED_ENABLED: "false"
+      SHOP_ORDERS_CUSTOMER_EMAIL_ENABLED: "false"
+      SHOP_ORDERS_MANAGER_EMAIL_ENABLED: "false"
+      SHOP_INQUIRIES_EMAIL_ENABLED: "false"
+      PULSE_ENABLED: "false"
+      TELESCOPE_ENABLED: "false"
+      NIGHTWATCH_ENABLED: "false"
+    volumes:
+      - ../..:/var/www/html:ro
+    tmpfs: &tmpfs
+      - /tmp:rw,nosuid,uid=1000,gid=1000
+      - /var/www/html/storage:rw,nosuid,uid=1000,gid=1000
+      - /var/www/html/bootstrap/cache:rw,nosuid,uid=1000,gid=1000
+      - /var/www/html/vendor/pestphp/pest/.temp:rw,nosuid,uid=1000,gid=1000
+    entrypoint: [bash, -ec]
+    command:
+      - |
+        mkdir -p storage/framework/{cache/data,sessions,views} storage/logs
+        php docker/related-review/preview.php
+        exec php -S 0.0.0.0:8094 -t public
+    depends_on:
+      mysql:
+        condition: service_healthy
+    networks: [review]
+
+  tests:
+    image: dvashop-php:local
+    profiles: [tests]
+    working_dir: /var/www/html
+    read_only: true
+    environment:
+      <<: *environment
+      DB_DATABASE: dvashop_related_test
+    volumes:
+      - ../..:/var/www/html:ro
+    tmpfs: *tmpfs
+    entrypoint: [bash, -ec]
+    command:
+      - |
+        mkdir -p storage/framework/{cache/data,sessions,views} storage/logs
+        exec php vendor/bin/pest -c phpunit.related-mysql.xml tests/Feature/Storefront/RelatedProductsTest.php --compact
+    depends_on:
+      mysql:
+        condition: service_healthy
+    networks: [review]
+
+  browser:
+    image: nginx:1.27-alpine
+    read_only: true
+    ports:
+      - "127.0.0.1:8094:80"
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+    tmpfs:
+      - /var/cache/nginx
+      - /var/run
+    entrypoint: [nginx, -g, "daemon off;"]
+    depends_on: [preview]
+    networks: [review, browser]
+
+networks:
+  review:
+    internal: true
+  browser:
+

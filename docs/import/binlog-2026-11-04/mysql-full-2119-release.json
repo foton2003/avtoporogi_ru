@@ -1,0 +1,10 @@
+{
+    "rows": 2119,
+    "errors": 839,
+    "warnings": 1691,
+    "driver": "mysql",
+    "binlog_delta_bytes": 9881108,
+    "sql_count": 70712,
+    "seconds": 111.13442713,
+    "peak_bytes": 175112192
+}

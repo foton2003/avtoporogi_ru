@@ -1,0 +1,23 @@
+{
+    "version": {
+        "v": "8.4.10",
+        "log_bin": 1,
+        "format": "ROW",
+        "image": "FULL",
+        "compression": 0
+    },
+    "schema": "dvashop_binlog_bench_af921dba42",
+    "events": 2527,
+    "errors": 839,
+    "warnings": 1688,
+    "logs": 2527,
+    "seconds": 1006.547313915,
+    "peak_bytes": 89853952,
+    "sql_count": 5058,
+    "run_updates": 2527,
+    "log_inserts": 2527,
+    "counter_sql": "update `import_runs` set `errors_count` = `errors_count` + 1, `heartbeat_at` = ?, `import_runs`.`updated_at` = ? where `import_runs`.`id` = ?",
+    "binlog_before_bytes": 10500492,
+    "binlog_after_bytes": 36403347733,
+    "binlog_delta_bytes": 36392847241
+}

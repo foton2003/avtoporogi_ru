@@ -1,0 +1,82 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="vendor/phpunit/phpunit/phpunit.xsd" bootstrap="../../../vendor/autoload.php" colors="true">
+    <testsuites>
+        <testsuite name="Unit">
+            <directory>../../../tests/Unit</directory>
+        </testsuite>
+        <testsuite name="Feature">
+            <directory>../../../tests/Feature</directory>
+        </testsuite>
+    </testsuites>
+    <source>
+        <include>
+            <directory>../../../app</directory>
+        </include>
+    </source>
+    <php>
+        <env force="true" name="APP_ENV" value="testing" />
+        <env force="true" name="APP_KEY" value="base64:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=" />
+        <env force="true" name="APP_MAINTENANCE_DRIVER" value="file" />
+        <env force="true" name="BCRYPT_ROUNDS" value="4" />
+        <env force="true" name="BROADCAST_CONNECTION" value="null" />
+        <env force="true" name="CACHE_STORE" value="array" />
+        <env force="true" name="DB_CONNECTION" value="mysql" />
+        <env force="true" name="DB_DATABASE" value="dvashop_binlog_test" />
+        <env force="true" name="DB_URL" value="" />
+        <env force="true" name="MAIL_MAILER" value="array" />
+        <env force="true" name="QUEUE_CONNECTION" value="sync" />
+        <env force="true" name="SESSION_DRIVER" value="array" />
+        <env force="true" name="SHOP_ORDERS_BITRIX_ENABLED" value="false" />
+        <env force="true" name="SHOP_INQUIRIES_BITRIX_ENABLED" value="false" />
+        <env force="true" name="BITRIX_WEBHOOK_URL" value="" />
+        <env force="true" name="BITRIX_ORDER_PRODUCT_ROWS_ENABLED" value="false" />
+        <env force="true" name="YANDEX_FEED_ENABLED" value="false" />
+        <env force="true" name="SHOP_ORDERS_CUSTOMER_EMAIL_ENABLED" value="false" />
+        <env force="true" name="SHOP_ORDERS_MANAGER_EMAIL_ENABLED" value="false" />
+        <env force="true" name="SHOP_INQUIRIES_EMAIL_ENABLED" value="false" />
+        <env force="true" name="PULSE_ENABLED" value="false" />
+        <env force="true" name="TELESCOPE_ENABLED" value="false" />
+        <env force="true" name="NIGHTWATCH_ENABLED" value="false" />
+        <server name="APP_ENV" value="testing" />
+        <server name="APP_KEY" value="base64:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=" />
+        <server name="APP_MAINTENANCE_DRIVER" value="file" />
+        <server name="BCRYPT_ROUNDS" value="4" />
+        <server name="BROADCAST_CONNECTION" value="null" />
+        <server name="CACHE_STORE" value="array" />
+        <server name="DB_CONNECTION" value="mysql" />
+        <server name="DB_DATABASE" value="dvashop_binlog_test" />
+        <server name="DB_URL" value="" />
+        <server name="MAIL_MAILER" value="array" />
+        <server name="QUEUE_CONNECTION" value="sync" />
+        <server name="SESSION_DRIVER" value="array" />
+        <server name="SHOP_ORDERS_BITRIX_ENABLED" value="false" />
+        <server name="SHOP_INQUIRIES_BITRIX_ENABLED" value="false" />
+        <server name="BITRIX_WEBHOOK_URL" value="" />
+        <server name="BITRIX_ORDER_PRODUCT_ROWS_ENABLED" value="false" />
+        <server name="YANDEX_FEED_ENABLED" value="false" />
+        <server name="SHOP_ORDERS_CUSTOMER_EMAIL_ENABLED" value="false" />
+        <server name="SHOP_ORDERS_MANAGER_EMAIL_ENABLED" value="false" />
+        <server name="SHOP_INQUIRIES_EMAIL_ENABLED" value="false" />
+        <server name="PULSE_ENABLED" value="false" />
+        <server name="TELESCOPE_ENABLED" value="false" />
+        <server name="NIGHTWATCH_ENABLED" value="false" />
+        <env force="true" name="SCOUT_DRIVER" value="null" />
+        <env force="true" name="SCOUT_QUEUE" value="false" />
+        <env force="true" name="SCOUT_PREFIX" value="dvashop_testing_" />
+        <env force="true" name="CATALOG_SEARCH_DRIVER" value="database" />
+        <server name="SCOUT_DRIVER" value="null" />
+        <server name="SCOUT_QUEUE" value="false" />
+        <server name="SCOUT_PREFIX" value="dvashop_testing_" />
+        <server name="CATALOG_SEARCH_DRIVER" value="database" />
+        <env name="DB_HOST" value="dvashop_binlog_mysql_20261104" force="true" />
+        <env name="DB_PORT" value="3306" force="true" />
+        <env name="DB_USERNAME" value="root" force="true" />
+        <env name="DB_PASSWORD" value="isolated-binlog-only" force="true" />
+        <env name="APP_CONFIG_CACHE" value="/tmp/dvashop-start-no-config.php" force="true" />
+        <server name="DB_HOST" value="dvashop_binlog_mysql_20261104" />
+        <server name="DB_PORT" value="3306" />
+        <server name="DB_USERNAME" value="root" />
+        <server name="DB_PASSWORD" value="isolated-binlog-only" />
+        <server name="APP_CONFIG_CACHE" value="/tmp/dvashop-start-no-config.php" />
+    </php>
+</phpunit>

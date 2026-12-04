@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="Tmp\binlogmysqlextra\CatalogSafePartialMySqlLockTest" file="/tmp/binlog-mysql-extra/CatalogSafePartialMySqlLockTest.php" tests="1" assertions="9" errors="0" failures="0" skipped="0" time="144.866991">
+    <testcase name="MySQL protection reads are current across old snapshots and serialize competing writers" file="/tmp/binlog-mysql-extra/CatalogSafePartialMySqlLockTest.php::MySQL protection reads are current across old snapshots and serialize competing writers" class="Tmp\binlogmysqlextra\CatalogSafePartialMySqlLockTest" classname="Tmp.binlogmysqlextra.CatalogSafePartialMySqlLockTest" assertions="9" time="144.866991"/>
+  </testsuite>
+</testsuites>
